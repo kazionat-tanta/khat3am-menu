@@ -171,6 +171,54 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 }
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ===== ورقة الطباعة (جوه نفس الشاشة) ===== */
+#printWrap{display:none;position:fixed;inset:0;background:#efece4;z-index:90;overflow:auto;padding:14px 16px 26px}
+#printWrap.on{display:block}
+.pw-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:760px;margin:0 auto 12px}
+.pw-bar .t{font-size:15px;font-weight:900}
+.pw-bar .sp{flex:1}
+.pwbtn{
+  font:inherit;font-weight:800;font-size:15px;border-radius:11px;padding:12px 16px;cursor:pointer;min-height:52px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);display:inline-flex;align-items:center;gap:7px
+}
+.pwbtn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.pwbtn:active{transform:scale(.98)}
+.pw-hint{max-width:760px;margin:0 auto 12px;font-size:12px;color:var(--ink2);line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.receipt{
+  width:302px;margin:0 auto;background:#fff;border:1px dashed #cfc7b6;border-radius:8px;
+  padding:14px 14px 16px;color:#14120e;font-size:12.5px;line-height:1.6
+}
+.r-brand{text-align:center;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.r-sub{text-align:center;font-size:11px;color:#5a5449;margin-top:2px}
+.r-demo{margin:8px 0 10px;text-align:center;font-size:10.5px;font-weight:800;color:#a12c1c;border:1px dashed #e3b9ac;border-radius:6px;padding:3px 6px;background:#fdf3ef}
+.r-line{border:0;border-top:1px dashed #c9c1b1;margin:9px 0}
+.r-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:2px 0}
+.r-row b{font-weight:800}
+.r-items{width:100%;border-collapse:collapse;font-size:12px}
+.r-items td{padding:3px 0;vertical-align:top}
+.r-items td:last-child{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-total{display:flex;justify-content:space-between;font-size:15px;font-weight:900;margin-top:2px}
+.r-paid{margin-top:8px;text-align:center;font-weight:900;font-size:12.5px;color:#1d6b3f;border:1px solid #bfe3cd;background:#eaf6ee;border-radius:6px;padding:5px}
+.r-paid.cash{color:#8a5209;border-color:#f0d9b6;background:#fdf6e9}
+.r-code{margin-top:8px;text-align:center;font-size:11.5px;font-weight:900;color:var(--teal2);border:1px dashed #b9d3cc;border-radius:6px;padding:4px}
+.r-foot{text-align:center;font-size:10.5px;color:#5a5449;line-height:1.6;margin-top:6px}
+#rawBox{display:none;max-width:760px;margin:12px auto 0;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px}
+#rawBox.on{display:block}
+#rawBox textarea{width:100%;height:170px;font:inherit;font-size:11.5px;line-height:1.6;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fbfaf6;color:var(--ink2);white-space:pre;direction:rtl}
+
+@media print{
+  @page{size:80mm auto;margin:3mm}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body > *{display:none !important}
+  #printWrap{display:block !important;position:static;inset:auto;padding:0;background:#fff;overflow:visible}
+  #printWrap .pw-bar,#printWrap .pw-hint,#rawBox{display:none !important}
+  .receipt{width:auto;border:0;border-radius:0;padding:0;font-size:11.5px;box-shadow:none}
+  .r-brand{font-size:21px}
+  .r-demo{color:#111;border-color:#999;background:#fff}
+  .r-paid{border-color:#999;background:#fff;color:#111}
+  .r-code{border-color:#999;color:#111}
+}
+
 @media (max-width:900px), (orientation:portrait){
   main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   header{flex-wrap:wrap}
@@ -225,6 +273,22 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
   <a href="pay.html">صفحة العميل ↗</a>
 </footer>
 
+<div id="printWrap">
+  <div class="pw-bar">
+    <button class="pwbtn primary" id="pwPrint" type="button">🖨 اطبع الإيصال</button>
+    <button class="pwbtn" id="pwCopy" type="button">انسخ النص</button>
+    <button class="pwbtn" id="pwClose" type="button">إغلاق</button>
+    <div class="sp"></div>
+    <div class="t" id="pwTitle"></div>
+  </div>
+  <div class="pw-hint">
+    دوس «اطبع الإيصال» → نافذة طباعة أندرويد → اختار الطابعة (RawBT أو طابعة الشبكة/البلوتوث) → ورق 80mm.
+    لو الطابعة مش ظاهرة، دوس «انسخ النص» والصقه في RawBT.
+  </div>
+  <div class="receipt" id="pwReceipt"></div>
+  <div id="rawBox"><textarea id="rawText" readonly></textarea></div>
+</div>
+
 <div id="scrim"></div>
 <aside id="panel">
   <div class="ph">
@@ -258,8 +322,8 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
 
     <h3>الطباعة على طابعة 80mm</h3>
     <p class="pnote">
-      <b>الطريقة اللي بتشتغل على أندرويد:</b> من كارت الطلب دوس «اطبع» → هيفتح الإيصال → دوس «اطبع» →
-      نافذة طباعة أندرويد → اختار الطابعة (RawBT أو طابعة البلوتوث/الشبكة) → ورق 80mm → طباعة.
+      <b>الطريقة اللي بتشتغل على أندرويد:</b> من كارت الطلب دوس «اطبع» → الإيصال يظهر على نفس الشاشة →
+      دوس «اطبع الإيصال» → نافذة طباعة أندرويد → اختار الطابعة (RawBT أو طابعة البلوتوث/الشبكة) → ورق 80mm → طباعة.
       <br>
       <b>RawBT:</b> لو الطابعة بلوتوث، ثبّت RawBT من جوجل بلاي ووصلها بيه، وبعد كده RawBT بيظهر كطابعة
       جوه نافذة طباعة أندرويد. لو التطبيق مش ظاهر، من الإيصال دوس «انسخ نص الإيصال» والصقه في RawBT.
@@ -442,6 +506,88 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
     render();
   }
 
+  /* ================= الإيصال والطباعة ================= */
+  function isCash(o){ return (o.method === 'cash' || o.paid === false); }
+  function methodLabel(o){
+    if(isCash(o)) return o.paid === true ? 'دفع عند الكاشير · اتحصّل' : 'دفع عند الكاشير · غير مدفوع';
+    return 'دفع أونلاين · مدفوع';
+  }
+  function purposeLabel(o){ return isCash(o) ? 'للدفع عند الكاشير' : 'للاستلام'; }
+  function fmtDT(ts){
+    if(!ts) return '—';
+    var d = new Date(ts);
+    return ('0'+d.getDate()).slice(-2) + '/' + ('0'+(d.getMonth()+1)).slice(-2) + ' ' +
+           ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+  function receiptHtml(o){
+    var rows = (o.items || []).map(function(i){
+      return '<tr><td>' + esc(i.name) + ' × ' + i.qty + '</td><td>' + money(i.qty * i.price) + '</td></tr>';
+    }).join('');
+    var cash = isCash(o);
+    return '' +
+      '<div class="r-brand">ختعم</div>' +
+      '<div class="r-sub">فول و طعمية · فرع شارع سعيد · طنطا</div>' +
+      '<div class="r-demo">إيصال تجريبي — مفيش دفع حقيقي</div>' +
+      '<div class="r-row"><span>رقم الطلب</span><b>#' + o.no + '</b></div>' +
+      '<div class="r-row"><span>الطاولة</span><b>' + esc(o.table || '-') + '</b></div>' +
+      '<div class="r-row"><span>كود العميل</span><b>' + esc(o.buyer || '—') + '</b></div>' +
+      '<div class="r-row"><span>وقت الطلب</span><b>' + fmtDT(o.paidAt || o.ts) + '</b></div>' +
+      '<hr class="r-line">' +
+      (rows ? '<table class="r-items">' + rows + '</table>' : '<div style="text-align:center;font-size:11.5px;color:#5a5449">تفاصيل الأصناف على جهاز الطلب</div>') +
+      '<hr class="r-line">' +
+      '<div class="r-total"><span>الإجمالي</span><span>' + money(o.total || 0) + ' ج.م</span></div>' +
+      '<div class="r-paid' + (cash ? ' cash' : '') + '">' + methodLabel(o) + '</div>' +
+      '<div class="r-code">الكود: ' + purposeLabel(o) + '</div>' +
+      '<div class="r-foot">شكراً لطلبك من ختعم<br>إيصال من تطبيق العرض التجريبي</div>';
+  }
+  function rawText(o){
+    var W = 42, out = [];
+    function line(ch){ return new Array(W + 1).join(ch); }
+    function center(t){ var pad = Math.max(0, Math.floor((W - t.length) / 2)); return new Array(pad + 1).join(' ') + t; }
+    function row(a, b){ var sp = W - a.length - b.length; return a + new Array(Math.max(1, sp + 1)).join(' ') + b; }
+    out.push(center('ختعم'));
+    out.push(center('فول و طعمية - طنطا'));
+    out.push(center('*** ايصال تجريبي ***'));
+    out.push(line('-'));
+    out.push(row('رقم الطلب', '#' + o.no));
+    out.push(row('الطاولة', String(o.table || '-')));
+    out.push(row('كود العميل', String(o.buyer || '-')));
+    out.push(row('الوقت', fmtDT(o.paidAt || o.ts)));
+    out.push(line('-'));
+    (o.items || []).forEach(function(i){ out.push(row(i.name + ' x' + i.qty, money(i.qty * i.price))); });
+    out.push(line('-'));
+    out.push(row('الاجمالي', money(o.total || 0) + ' ج.م'));
+    out.push(row('الدفع', methodLabel(o)));
+    out.push(row('الكود', purposeLabel(o)));
+    out.push(line('-'));
+    out.push(center('شكرا لطلبك'));
+    return out.join('\n');
+  }
+
+  function openReceipt(no, doPrint){
+    var o = null, all = readAll();
+    for(var i = 0; i < all.length; i++) if(all[i].no === no) o = all[i];
+    if(!o){ toast('الطلب مش موجود'); return; }
+    $('pwReceipt').innerHTML = receiptHtml(o);
+    $('rawText').value = rawText(o);
+    $('pwTitle').textContent = 'إيصال #' + o.no;
+    $('rawBox').classList.remove('on');
+    $('printWrap').classList.add('on');
+    if(doPrint) setTimeout(function(){ window.print(); }, 250);
+  }
+  $('pwClose').onclick = function(){ $('printWrap').classList.remove('on'); };
+  $('pwPrint').onclick = function(){ window.print(); };
+  $('pwCopy').onclick = function(){
+    $('rawBox').classList.add('on');
+    var t = $('rawText');
+    t.focus(); t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    if(!ok && navigator.clipboard){ navigator.clipboard.writeText(t.value).then(function(){ toast('اتنسخ — الصقه في RawBT'); }); return; }
+    toast(ok ? 'اتنسخ — الصقه في RawBT' : 'علّم النص وانسخه يدوي');
+  };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') $('printWrap').classList.remove('on'); });
+
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if(!b) return;
@@ -450,7 +596,7 @@ footer a{color:var(--teal);font-weight:700;text-decoration:none}
     if(act === 'ready') setStatus(no, 'ready');
     else if(act === 'done') setStatus(no, 'done');
     else if(act === 'prep') setStatus(no, 'preparing');
-    else if(act === 'print') window.open('receipt.html?o=' + no + '&print=1', '_blank');
+    else if(act === 'print') openReceipt(no, true);
   });
 
   /* ================= المزامنة ================= */
