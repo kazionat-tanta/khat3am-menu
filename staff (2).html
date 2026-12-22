@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a4f48">
+<title>ختعم · شاشة الطاقم · تجريبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#17150f; --ink2:#4f4a40; --muted:#8a8377; --line:#e8e1d4;
+  --paper:#f7f4ec; --card:#fff; --teal:#22645b; --teal2:#1a4f48;
+  --soft:#edf3f0; --accent:#d9663c; --amber:#b06a12; --green:#1d6b3f;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Cairo","SF Arabic","Geeza Pro",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+header{background:var(--teal2);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.sub{font-size:12.5px;opacity:.85;font-weight:600}
+.demo{font-size:11px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
+.spacer{flex:1}
+.clock{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clock small{display:block;font-size:11px;font-weight:600;opacity:.8;letter-spacing:0;text-align:end}
+.btn{
+  font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:8px 13px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff
+}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.solid{background:#f7f3ea;color:var(--teal2);border-color:#f7f3ea}
+main{padding:16px 22px 6px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;min-height:calc(100vh - 250px)}
+.col{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.col-h{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.col-h h2{margin:0;font-size:16px;font-weight:800}
+.col-h .n{margin-inline-start:auto;font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.col.prep .col-h{background:#fdf6ea;border-bottom-color:#f0e0c8}
+.col.prep .col-h h2{color:var(--amber)}
+.col.ready .col-h{background:#eaf6ee;border-bottom-color:#cfe8d9}
+.col.ready .col-h h2{color:var(--green)}
+.dot{width:9px;height:9px;border-radius:999px;background:currentColor;flex:0 0 auto}
+.col.prep .dot{background:var(--amber);animation:bl 1.4s infinite}
+.col.ready .dot{background:var(--green)}
+@keyframes bl{50%{opacity:.25}}
+.cards{padding:14px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:18px;
+  background:#fff
+}
+.card.ready{background:#f6fdf8;border-color:#d3ecdd}
+.card.fresh{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.96);box-shadow:0 0 0 0 rgba(34,100,91,.35)}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(34,100,91,0)}}
+.card .no{
+  font-size:58px;font-weight:900;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;min-width:112px;text-align:center
+}
+.card.ready .no{color:var(--green)}
+.card .info{flex:1;min-width:0}
+.card .t{font-size:16px;font-weight:800}
+.card .d{font-size:13px;color:var(--muted);margin-top:3px}
+.card .acts{display:flex;flex-direction:column;gap:6px}
+.act{
+  font:inherit;font-weight:800;font-size:13.5px;border-radius:9px;padding:8px 12px;cursor:pointer;white-space:nowrap;
+  border:1px solid var(--line);background:#fff;color:var(--ink2)
+}
+.act.go{background:var(--green);border-color:var(--green);color:#fff}
+.act.done{background:var(--soft);border-color:#cfe0da;color:var(--teal2)}
+.act.print{background:#fff;border-color:#e0d8c8;color:#5a5449;font-size:12px}
+.chip{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;vertical-align:1px;margin-inline-start:4px}
+.chip.cash{color:#8a5209;background:#fdf6e9;border:1px solid #f0d9b6}
+.chip.paid{color:#1d6b3f;background:#eaf6ee;border:1px solid #bfe3cd}
+.act:active{transform:scale(.97)}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:34px 16px;line-height:1.8}
+footer{padding:6px 22px 22px;font-size:12px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink2)}
+footer a{color:var(--teal);font-weight:700}
+.ticker{
+  margin:16px 22px 0;background:var(--teal2);color:#fff;border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap
+}
+.ticker .lb{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.85}
+.ticker .nums{display:flex;gap:10px;flex-wrap:wrap;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.ticker .nums span{background:rgba(255,255,255,.14);border-radius:9px;padding:3px 12px}
+.ticker .none{font-size:14px;font-weight:700;opacity:.8}
+@media (max-width:820px){
+  main{grid-template-columns:1fr}
+  .card .no{font-size:38px;min-width:74px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">ختعم</div>
+    <div class="sub">شاشة الطاقم · طنطا</div>
+  </div>
+  <span class="demo">نسخة تجريبية</span>
+  <div class="spacer"></div>
+  <div class="clock"><span id="clock">--:--</span><small id="date"></small></div>
+  <button class="btn solid" id="addTest">+ طلب تجريبي</button>
+  <button class="btn" id="clearAll">مسح الكل</button>
+  <a class="btn" href="scan.html" style="text-decoration:none">الكاشير</a>
+  <a class="btn" href="archive.html?all=1" style="text-decoration:none">الأرشيف</a>
+  <a class="btn" href="pay.html" style="text-decoration:none">صفحة العميل ↗</a>
+  <button class="btn" id="logout" type="button">خروج</button>
+</header>
+
+<div class="ticker">
+  <span class="lb">الأرقام الجاهزة</span>
+  <div class="nums" id="readyNums"><span class="none">—</span></div>
+</div>
+
+<main>
+  <section class="col prep">
+    <div class="col-h"><span class="dot"></span><h2>قيد التحضير</h2><span class="n" id="prepCount">0</span></div>
+    <div class="cards" id="prepCards"></div>
+  </section>
+  <section class="col ready">
+    <div class="col-h"><span class="dot"></span><h2>جاهز — نادي على الرقم</h2><span class="n" id="readyCount">0</span></div>
+    <div class="cards" id="readyCards"></div>
+  </section>
+</main>
+
+<footer>
+  <b>طريقة الشغل:</b> العميل بيطلب من على الطاولة بـ QR، بيدفع (دفع تجريبي)، بياخد رقم، وبيقعد مكانه.
+  الطاقم بيحرّك الرقم من «قيد التحضير» لـ«جاهز»، والعميل بيشوف الحالة على موبايله.
+  <br>
+  <b>الكاش:</b> الطلب بيتسجل من غير دفع، والفلوس بتتاخد وقت الاستلام لما الكاشير يمسح الكود.
+  <br>
+  <b>الكود:</b> كل كود طلب بيشتغل مرة واحدة — أول مسح بيطبع الإيصال ويقفل الكود، وأي مسح تاني بيترفض.
+  <br>
+  <b>نسخة تجريبية:</b> مفيش دفع حقيقي ومفيش طلبات بتوصل للمطعم. الطلبات بتتسجل على المتصفح ده بس،
+  والشاشة دي بتتزامن مع صفحة العميل على نفس الجهاز. الباسورد دي حماية عرض تجريبي — في النسخة الحقيقية
+  الباسورد والحالات بيتحققوا على السيرفر.
+</footer>
+
+<script src="staff-gate.js"></script>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'khat3am_orders_v2', SEQ = 'khat3am_seq_v2';
+  var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('khat3am_pay') : null;
+  var lastNos = {};
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function readAll(){
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function writeAll(a){
+    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){}
+    if(bc){ try { bc.postMessage('sync'); } catch(e){} }
+  }
+  function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function mins(ts){
+    var m = Math.floor((Date.now() - ts) / 60000);
+    if(m < 1) return 'الآن';
+    if(m === 1) return 'من دقيقة';
+    if(m === 2) return 'من دقيقتين';
+    if(m < 60) return 'من ' + m + ' دقايق';
+    return 'من ' + Math.floor(m/60) + ' ساعة';
+  }
+
+  function plural(n){
+    if(n === 1) return 'صنف واحد';
+    if(n === 2) return 'صنفين';
+    if(n >= 3 && n <= 10) return n + ' أصناف';
+    return n + ' صنف';
+  }
+  function card(o, isReady){
+    var n = (o.items || []).reduce(function(a,i){ return a + i.qty; }, 0);
+    var names = (o.items || []).slice(0, 2).map(function(i){ return i.name; }).join('، ');
+    if((o.items || []).length > 2) names += '…';
+    var fresh = lastNos[o.no] ? '' : ' fresh';
+    var cash = (o.method === 'cash' || o.paid === false);
+    var payChip = cash
+      ? '<span class="chip cash">كاش ' + money(o.total) + ' ج.م</span>'
+      : '<span class="chip paid">مدفوع</span>';
+    return '<div class="card' + (isReady ? ' ready' : '') + fresh + '">' +
+      '<div class="no">' + o.no + '</div>' +
+      '<div class="info">' +
+        '<div class="t">طاولة ' + esc(o.table) + ' · ' + plural(n) + ' · ' + money(o.total) + ' ج.م ' + payChip + '</div>' +
+        '<div class="d">' + esc(names) + ' — ' + mins(o.ts) + (o.buyer ? ' · ' + esc(o.buyer) : '') + '</div>' +
+      '</div>' +
+      '<div class="acts">' +
+        (isReady
+          ? '<button class="act done" data-act="done" data-no="' + o.no + '">سلّمته</button>' +
+            '<button class="act" data-act="prep" data-no="' + o.no + '">رجّعه للتحضير</button>'
+          : '<button class="act go" data-act="ready" data-no="' + o.no + '">جاهز ✓</button>' +
+            '<button class="act" data-act="done" data-no="' + o.no + '">سلّمته</button>') +
+        '<button class="act print" data-act="print" data-no="' + o.no + '">اطبع الإيصال</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function render(){
+    var all = readAll().filter(function(o){ return o.status !== 'done'; });
+    all.sort(function(a,b){ return a.ts - b.ts; });
+    var prep = all.filter(function(o){ return o.status !== 'ready'; });
+    var ready = all.filter(function(o){ return o.status === 'ready'; });
+
+    $('prepCount').textContent = prep.length;
+    $('readyCount').textContent = ready.length;
+    $('prepCards').innerHTML = prep.length ? prep.map(function(o){ return card(o, false); }).join('')
+      : '<div class="empty">مفيش طلبات بتتحضر دلوقتي.<br><span style="font-size:12.5px">افتح صفحة العميل في تاب تاني واطلب، أو دوس «+ طلب تجريبي».</span></div>';
+    $('readyCards').innerHTML = ready.length ? ready.map(function(o){ return card(o, true); }).join('')
+      : '<div class="empty">مفيش أرقام جاهزة.<br><span style="font-size:12.5px">لما طلب يخلص، دوس «جاهز ✓» وهيبان هنا.</span></div>';
+
+    $('readyNums').innerHTML = ready.length
+      ? ready.map(function(o){ return '<span>' + o.no + '</span>'; }).join('')
+      : '<span class="none">—</span>';
+
+    all.forEach(function(o){ lastNos[o.no] = true; });
+  }
+
+  function setStatus(no, status){
+    var all = readAll();
+    for(var i = 0; i < all.length; i++){
+      if(all[i].no === no){
+        if(status === 'done'){
+          all[i].status = 'done';
+          all[i].doneAt = Date.now();
+          all[i].collectedAt = all[i].collectedAt || Date.now();
+          if(all[i].method === 'cash' && all[i].paid !== true){
+            all[i].paid = true;
+            all[i].paidCashAt = Date.now();
+          }
+        } else {
+          all[i].status = status;
+        }
+        break;
+      }
+    }
+    writeAll(all);
+    render();
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!b) return;
+    var no = parseInt(b.getAttribute('data-no'), 10);
+    var act = b.getAttribute('data-act');
+    if(act === 'ready') setStatus(no, 'ready');
+    else if(act === 'done') setStatus(no, 'done');
+    else if(act === 'prep') setStatus(no, 'preparing');
+    else if(act === 'print') window.open('scan.html?o=' + no + '&print=1', '_blank');
+  });
+
+  $('addTest').onclick = function(){
+    var n = parseInt(localStorage.getItem(SEQ) || '40', 10);
+    if(isNaN(n)) n = 40;
+    n = n + 1;
+    try { localStorage.setItem(SEQ, String(n)); } catch(e){}
+    var samples = [
+      ['ساندويتش فول', 8.12], ['ساندويتش طعمية', 7], ['طبق فول بالزيت', 15],
+      ['مهروسة', 12], ['بيض بالبسطرمة', 22], ['شاي بالنعناع', 5]
+    ];
+    var pick = [], tot = 0;
+    var howMany = 1 + Math.floor(Math.random() * 2);
+    for(var i = 0; i < howMany; i++){
+      var s = samples[Math.floor(Math.random() * samples.length)];
+      pick.push({name: s[0], qty: 1, price: s[1]});
+      tot += s[1];
+    }
+    var all = readAll();
+    all.push({
+      no: n, table: String(1 + Math.floor(Math.random() * 8)), items: pick, total: tot,
+      method: 'cash', status: 'preparing', ts: Date.now(), test: true
+    });
+    writeAll(all);
+    render();
+  };
+
+  $('clearAll').onclick = function(){
+    if(!confirm('تمسح كل الطلبات من الشاشة؟')) return;
+    writeAll([]);
+    try { localStorage.setItem('khat3am_mine_v2', '0'); } catch(e){}
+    render();
+  };
+
+  function tick(){
+    var d = new Date();
+    $('clock').textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    $('date').textContent = days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+  }
+
+  if(bc) bc.onmessage = render;
+  window.addEventListener('storage', function(e){ if(e.key === KEY) render(); });
+
+  /* ===== بوابة الطاقم ===== */
+  var parts = document.querySelectorAll('header, main, footer, .ticker');
+  function setHidden(v){ for(var i = 0; i < parts.length; i++) parts[i].style.visibility = v ? 'hidden' : ''; }
+  setHidden(true);
+  window.KGATE.require(function(){ setHidden(false); });
+  $('logout').onclick = function(){ window.KGATE.lock(); location.reload(); };
+
+  tick();
+  render();
+  setInterval(tick, 10000);
+  setInterval(function(){ render(); }, 20000);
+})();
+</script>
+</body>
+</html>

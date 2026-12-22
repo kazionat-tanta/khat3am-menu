@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#22645b">
+<title>ختعم · اطلب وادفع من على الطاولة · طنطا</title>
+<meta name="description" content="منيو ختعم فرع طنطا: 14 قسم و168 صنف بأسعارهم. نسخة رقمية تجريبية فيها طلب ودفع تجريبي.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322645b'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f7f3ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#17150f; --ink2:#4f4a40; --muted:#8a8377; --line:#e8e1d4;
+  --paper:#fbf8f2; --card:#fff; --teal:#22645b; --teal2:#1a4f48;
+  --soft:#edf3f0; --accent:#d9663c;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== الهيدر ===== */
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 0 16px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.demo{
+  font-size:11px;font-weight:700;color:var(--accent);background:#fdf0e9;
+  border:1px solid #f4d9cb;border-radius:999px;padding:3px 9px;white-space:nowrap
+}
+.brand{font-size:clamp(40px,13vw,58px);font-weight:800;color:var(--teal);line-height:1.05;letter-spacing:-.02em;margin:2px 0}
+.tagline{display:flex;align-items:center;gap:9px;color:var(--ink2);font-size:15px;font-weight:600;margin-bottom:8px}
+.tagline::after{content:"";flex:1;height:1px;background:var(--line)}
+.addr{font-size:13px;color:var(--muted);line-height:1.5}
+.meta{display:flex;gap:14px;margin-top:10px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:700}
+
+/* ===== صورة الغلاف ===== */
+.hero{position:relative;background:#e9e3d8}
+.hero img{width:100%;height:auto;aspect-ratio:760/253;object-fit:cover}
+.hero .cap{
+  position:absolute;inset-inline-start:10px;bottom:8px;font-size:10.5px;font-weight:600;
+  color:#fff;background:rgba(20,18,14,.55);border-radius:999px;padding:2px 8px;backdrop-filter:blur(3px)
+}
+
+/* ===== الشريط الثابت ===== */
+.bar{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.95);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.search{position:relative;padding:10px 0 6px;display:flex;gap:8px;align-items:center}
+.search .field{position:relative;flex:1}
+.search input{
+  width:100%;appearance:none;border:1px solid var(--line);background:var(--card);
+  border-radius:12px;padding:11px 14px 11px 42px;font:inherit;font-size:15px;color:var(--ink);
+}
+.search input::placeholder{color:#a9a29a}
+.search input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,100,91,.12)}
+.search svg.mag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.cartbtn{
+  flex:0 0 auto;position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink2);display:grid;place-items:center;cursor:pointer
+}
+.cartbtn:active{transform:scale(.97)}
+.cartbtn .badge{
+  position:absolute;top:-5px;inset-inline-start:-5px;min-width:19px;height:19px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:none;place-items:center;padding:0 5px
+}
+.cartbtn.has .badge{display:grid}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;font-size:13px;font-weight:600;color:var(--ink2);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;transition:.15s
+}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ===== الأقسام ===== */
+main{padding:6px 0 110px}
+.sec{padding-top:18px;scroll-margin-top:104px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.sec-h h2{margin:0;font-size:19px;font-weight:800;color:var(--teal2);letter-spacing:-.01em}
+.count{font-size:12px;color:var(--muted);white-space:nowrap}
+.banner{position:relative;margin:10px 0 4px;border-radius:12px;overflow:hidden;background:#e9e3d8}
+.banner img{width:100%;height:auto;aspect-ratio:760/253;object-fit:cover}
+.banner .badge-ill{
+  position:absolute;inset-inline-start:8px;top:8px;font-size:10px;font-weight:700;
+  color:#5b3a25;background:rgba(255,244,232,.92);border-radius:6px;padding:2px 7px
+}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.item.noprice{grid-template-columns:1fr auto}
+.items li:last-child{border-bottom:0}
+.name{font-size:15.5px;font-weight:700;line-height:1.35}
+.desc{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;font-size:15px;color:var(--ink)}
+.price .cur{font-size:11px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.price .na{font-size:11.5px;font-weight:600;color:var(--muted);background:#f4f1ea;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.add{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--teal);background:var(--soft);color:var(--teal2);
+  font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0
+}
+.add:active{transform:scale(.94)}
+.add:disabled{opacity:.35}
+.empty{display:none;padding:40px 0;text-align:center;color:var(--muted);font-size:15px}
+.empty.on{display:block}
+
+/* ===== الفوتر ===== */
+footer{background:var(--card);border-top:1px solid var(--line);padding:20px 0 90px;font-size:12.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink2);font-weight:700}
+footer .rule{height:1px;background:var(--line);margin:12px 0}
+
+/* ===== شريط السلة ===== */
+.cartbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,248,242,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  display:none;align-items:center;gap:10px;justify-content:space-between
+}
+.cartbar.on{display:flex}
+.cartbar .sum{font-size:13.5px;color:var(--ink2)}
+.cartbar .sum b{font-size:15px;color:var(--ink)}
+.cartbar button{
+  border:0;border-radius:11px;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:15px;
+  padding:11px 20px;cursor:pointer
+}
+
+/* ===== الشيت ===== */
+.sheet{
+  position:fixed;inset:0;z-index:50;display:none;background:rgba(23,21,15,.45);
+}
+.sheet.on{display:block}
+.sheet .panel{
+  position:absolute;inset-inline:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;
+  max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 30px rgba(23,21,15,.2)
+}
+.sheet .head{
+  position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line);z-index:2
+}
+.sheet .head h3{margin:0;font-size:17px;font-weight:800;color:var(--teal2)}
+.close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.sheet .body{padding:6px 16px 0}
+.sheet .note{
+  font-size:11.5px;color:var(--accent);background:#fdf0e9;border:1px solid #f4d9cb;border-radius:9px;
+  padding:7px 10px;margin:10px 0 2px;line-height:1.5
+}
+.lines{list-style:none;margin:0;padding:0}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .ln{font-size:14px;font-weight:600;line-height:1.3}
+.line .lp{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:16px;line-height:1;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.qty span{font-size:14px;font-weight:700;min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:center;justify-content:space-between;padding:14px 0 4px;font-size:15px;font-weight:700}
+.total span:last-child{font-size:19px;color:var(--teal2);font-variant-numeric:tabular-nums}
+.btn{
+  display:block;width:100%;border:0;border-radius:12px;background:var(--teal);color:#fff;font:inherit;
+  font-weight:700;font-size:16px;padding:14px;margin:10px 0 4px;cursor:pointer
+}
+.btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.field2{margin:12px 0}
+.field2 label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.field2 input{
+  width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:12px;
+  font:inherit;font-size:15px;color:var(--ink)
+}
+.field2 input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,100,91,.12)}
+.err{color:#b4402b;font-size:12px;margin-top:4px;display:none}
+.err.on{display:block}
+.paybox{
+  border:1px dashed #cfc6b6;border-radius:14px;padding:16px;text-align:center;background:var(--card);margin:12px 0
+}
+.paybox .cardmock{
+  width:100%;max-width:260px;margin:0 auto 12px;border-radius:12px;background:linear-gradient(135deg,#22645b,#1a4f48);
+  color:#fff;padding:14px;text-align:start
+}
+.cardmock .num{font-size:15px;letter-spacing:2px;font-variant-numeric:tabular-nums;opacity:.85}
+.cardmock .row{display:flex;justify-content:space-between;font-size:10.5px;opacity:.8;margin-top:14px}
+.amount{font-size:30px;font-weight:800;color:var(--teal2);text-align:center;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.amount small{font-size:14px;font-weight:600;color:var(--muted)}
+.done{text-align:center;padding:18px 0 6px}
+.done .tick{width:58px;height:58px;border-radius:50%;background:var(--soft);color:var(--teal);display:grid;place-items:center;margin:0 auto 10px;font-size:30px}
+.done h4{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--teal2)}
+.done p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--teal);animation:sp .8s linear infinite;margin:18px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.totop{
+  position:fixed;inset-inline-start:16px;bottom:calc(74px + env(safe-area-inset-bottom));
+  width:44px;height:44px;border-radius:50%;border:0;background:var(--teal);color:#fff;
+  font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 4px 14px rgba(23,21,15,.22);opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .18s,transform .18s,visibility .18s;z-index:30
+}
+.totop.on{opacity:1;visibility:visible;transform:none}
+@media (min-width:700px){
+  .sec{scroll-margin-top:112px}
+  .item{padding:13px 0}
+  .sheet .panel{inset-inline:auto;inset-inline-end:50%;transform:translateX(50%);width:520px;border-radius:18px 18px 0 0}
+}
+
+/* ===== إضافات نسخة «ادفع الأول» ===== */
+body{font-family:"Cairo","SF Arabic","Geeza Pro","Noto Sans Arabic",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.tblchips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.tblchips button{
+  min-width:46px;padding:8px 0;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  font:inherit;font-weight:700;font-size:15px;color:var(--ink2);cursor:pointer
+}
+.tblchips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.payopt{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:start;padding:12px 14px;margin-bottom:8px;
+  border:1px solid var(--line);border-radius:13px;background:var(--card);font:inherit;cursor:pointer
+}
+.payopt.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,100,91,.12)}
+.payopt .ic{width:34px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.payopt b{display:block;font-size:14.5px}
+.payopt span span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.payopt .rd{margin-inline-start:auto;width:18px;height:18px;border-radius:999px;border:2px solid var(--line);flex:0 0 auto}
+.payopt.on .rd{border-color:var(--teal);background:radial-gradient(circle,var(--teal) 0 46%,transparent 47%)}
+
+/* شريط طلبي */
+.mychip{
+  position:fixed;inset-inline:0;bottom:0;z-index:30;display:none;
+  background:var(--teal);color:#fff;border:0;width:100%;padding:11px 16px;font:inherit;font-weight:700;
+  font-size:14.5px;text-align:center;cursor:pointer;box-shadow:0 -6px 20px rgba(0,0,0,.12)
+}
+.mychip.on{display:block}
+.mychip small{display:block;font-weight:600;font-size:11.5px;opacity:.9}
+body.hasmine main{padding-bottom:170px}
+body.hasmine.cart .mychip{bottom:58px}
+
+/* شاشة الانتظار */
+.waitwrap{position:fixed;inset:0;z-index:70;background:var(--paper);overflow-y:auto;display:none}
+.waitwrap.on{display:block}
+.wait-in{max-width:520px;margin:0 auto;padding:22px 18px 46px;text-align:center}
+.wait-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.wait-top .bk{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+.wait-k{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--muted)}
+.wait-no{
+  font-size:clamp(92px,30vw,130px);line-height:.95;font-weight:800;color:var(--teal);
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:2px 0 6px
+}
+.wait-tbl{font-size:14.5px;font-weight:700;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800;margin-top:14px}
+.pill.w{background:#fdf3e6;color:#9a5b12;border:1px solid #f2ddc0}
+.pill.r{background:#e7f5ec;color:#1d6b3f;border:1px solid #bfe3cd}
+.pill.d{background:var(--soft);color:var(--teal2);border:1px solid #cfe0da}
+.pill .dot{width:9px;height:9px;border-radius:999px;background:currentColor;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.wait-msg{font-size:14.5px;color:var(--ink2);line-height:1.7;margin:12px auto 0;max-width:330px}
+.wait-msg b{color:var(--ink)}
+.steps{display:flex;justify-content:space-between;gap:4px;margin:24px 0 0;padding:0;list-style:none}
+.steps li{flex:1;font-size:11.5px;color:var(--muted);position:relative;padding-top:24px}
+.steps li::before{
+  content:"";position:absolute;top:6px;inset-inline-start:50%;transform:translateX(50%);
+  width:12px;height:12px;border-radius:999px;border:2px solid var(--line);background:var(--paper)
+}
+.steps li.done{color:var(--teal2);font-weight:700}
+.steps li.done::before{border-color:var(--teal);background:var(--teal)}
+.recap{margin:22px 0 0;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:start}
+.recap h5{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.recap ul{list-style:none;margin:0;padding:0}
+.recap li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}
+.recap li:last-child{border-bottom:0}
+.recap .tt{display:flex;justify-content:space-between;font-weight:800;font-size:15px;padding-top:9px;margin-top:3px;border-top:1px solid var(--line);border-bottom:0}
+.demoline{
+  margin-top:18px;font-size:11.5px;color:var(--accent);background:#fdf0e9;border:1px solid #f4d9cb;
+  border-radius:11px;padding:9px 12px;line-height:1.65;font-weight:600
+}
+.stafflink{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--muted);text-decoration:underline}
+.qrwrap{
+  margin:20px 0 0;padding:15px 14px 13px;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  transition:border-color .2s, box-shadow .2s
+}
+.qrwrap.hot{border-color:#bfe3cd;box-shadow:0 0 0 3px rgba(29,107,63,.12);background:#f8fdfa}
+.qrbox{width:188px;margin:0 auto 9px;padding:6px;background:#fff;border-radius:10px}
+.qrbox svg{width:100%;height:auto;display:block}
+.qrnote{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.65}
+.qrnote b{color:var(--green)}
+.qrid{font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <span class="kicker">المنيو</span>
+      <span class="demo">ادفع الأول · تجريبي</span>
+    </div>
+    <div class="brand">ختعم</div>
+    <div class="tagline">فول و طعمية · طنطا</div>
+    <div class="addr">فرع شارع سعيد · طنطا</div>
+    <div class="meta"><span><b>14</b> قسم</span><span><b>168</b> صنف</span><span><b>ادفع الأول واستلم برقم</b></span></div>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="img/shop.jpg" width="760" height="253" alt="واجهة مطعم ختعم في طنطا" fetchpriority="high" decoding="async">
+  <span class="cap">صورة من المطعم على خرائط جوجل</span>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="search">
+      <div class="field">
+        <input id="q" type="search" inputmode="search" placeholder="دوّر على صنف…" aria-label="ابحث في المنيو" autocomplete="off">
+        <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </div>
+      <button class="cartbtn" id="cartBtn" aria-label="افتح السلة">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+    </div>
+    <nav class="chips" aria-label="أقسام المنيو"><a class="chip" href="#fool" data-sec="fool">ساندوتشات الفول</a><a class="chip" href="#taameya" data-sec="taameya">ساندوتشات الطعمية</a><a class="chip" href="#farm" data-sec="farm">ساندوتشات الفارم</a><a class="chip" href="#egg" data-sec="egg">ساندوتشات البيض</a><a class="chip" href="#cheese" data-sec="cheese">الجبنة والجريل</a><a class="chip" href="#mahrosa" data-sec="mahrosa">مهروسة وحوادق</a><a class="chip" href="#green" data-sec="green">جرين برجر</a><a class="chip" href="#disk" data-sec="disk">أقراص الطعمية</a><a class="chip" href="#sweet" data-sec="sweet">الساندوتشات الحلو</a><a class="chip" href="#roll" data-sec="roll">ختعم رول</a><a class="chip" href="#meat" data-sec="meat">اللحوم والفراخ</a><a class="chip" href="#plate" data-sec="plate">أطباق الحادق والحلو</a><a class="chip" href="#box" data-sec="box">العلب</a><a class="chip" href="#drink" data-sec="drink">مشروبات</a></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section id="fool" class="sec"><div class="sec-h"><h2>ساندوتشات الفول</h2><span class="count">18 صنف</span></div><div class="banner"><img src="img/fool.jpg" width="760" height="253" loading="lazy" decoding="async" alt="طبق فول"></div><ul class="items"><li class="item" data-k="ساندويتش فول فول بالزيت والليمون والتوابل"><div class="txt"><div class="name">ساندويتش فول</div><div class="desc">فول بالزيت والليمون والتوابل</div></div><div class="price"><span class="num">8.12</span><span class="cur">ج.م</span></div><button class="add" data-id="f1" data-name="ساندويتش فول" data-price="8.12" aria-label="ضيف ساندويتش فول للسلة">+</button></li><li class="item" data-k="سندويتش فول زيت زيتون فول شرقي بزيت زيتون نقي"><div class="txt"><div class="name">سندويتش فول زيت زيتون</div><div class="desc">فول شرقي بزيت زيتون نقي</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="f2" data-name="سندويتش فول زيت زيتون" data-price="12.5" aria-label="ضيف سندويتش فول زيت زيتون للسلة">+</button></li><li class="item" data-k="ساندويتش فول سلطة فول ممزوج بخضار طازج"><div class="txt"><div class="name">ساندويتش فول سلطة</div><div class="desc">فول ممزوج بخضار طازج</div></div><div class="price"><span class="num">9.38</span><span class="cur">ج.م</span></div><button class="add" data-id="f3" data-name="ساندويتش فول سلطة" data-price="9.38" aria-label="ضيف ساندويتش فول سلطة للسلة">+</button></li><li class="item" data-k="ساندويتش فول زيت حار فول بلدي بزيت وشطة حمراء"><div class="txt"><div class="name">ساندويتش فول زيت حار</div><div class="desc">فول بلدي بزيت وشطة حمراء</div></div><div class="price"><span class="num">9.38</span><span class="cur">ج.م</span></div><button class="add" data-id="f4" data-name="ساندويتش فول زيت حار" data-price="9.38" aria-label="ضيف ساندويتش فول زيت حار للسلة">+</button></li><li class="item" data-k="ساندويتش فول طعمية فول بلدي مع قرص طعمية مقرمش في رغيف واحد"><div class="txt"><div class="name">ساندويتش فول طعمية</div><div class="desc">فول بلدي مع قرص طعمية مقرمش في رغيف واحد</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="f5" data-name="ساندويتش فول طعمية" data-price="12.5" aria-label="ضيف ساندويتش فول طعمية للسلة">+</button></li><li class="item" data-k="ساندويتش فول بالسمنة فول مطهو بالسمنة البلدي"><div class="txt"><div class="name">ساندويتش فول بالسمنة</div><div class="desc">فول مطهو بالسمنة البلدي</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="f6" data-name="ساندويتش فول بالسمنة" data-price="12.5" aria-label="ضيف ساندويتش فول بالسمنة للسلة">+</button></li><li class="item" data-k="سندوتش فول فارم فول بلدي مع طعمية فارم"><div class="txt"><div class="name">سندوتش فول فارم</div><div class="desc">فول بلدي مع طعمية فارم</div></div><div class="price"><span class="num">18.75</span><span class="cur">ج.م</span></div><button class="add" data-id="f7" data-name="سندوتش فول فارم" data-price="18.75" aria-label="ضيف سندوتش فول فارم للسلة">+</button></li><li class="item" data-k="سندوتش فول بيض مسلوق فول مع شرائح بيض مسلوق"><div class="txt"><div class="name">سندوتش فول بيض مسلوق</div><div class="desc">فول مع شرائح بيض مسلوق</div></div><div class="price"><span class="num">13.75</span><span class="cur">ج.م</span></div><button class="add" data-id="f8" data-name="سندوتش فول بيض مسلوق" data-price="13.75" aria-label="ضيف سندوتش فول بيض مسلوق للسلة">+</button></li><li class="item" data-k="سندوتش فول بيض مقلى فول وبيض مقلي بنكهة بلدي"><div class="txt"><div class="name">سندوتش فول بيض مقلى</div><div class="desc">فول وبيض مقلي بنكهة بلدي</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="f9" data-name="سندوتش فول بيض مقلى" data-price="17.5" aria-label="ضيف سندوتش فول بيض مقلى للسلة">+</button></li><li class="item noprice" data-k="سندوتش فول باذنجان فول مع باذنجان مقلي"><div class="txt"><div class="name">سندوتش فول باذنجان</div><div class="desc">فول مع باذنجان مقلي</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="سندوتش فول صلصة فول مع صلصة طماطم غنية بالتوابل"><div class="txt"><div class="name">سندوتش فول صلصة</div><div class="desc">فول مع صلصة طماطم غنية بالتوابل</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="سندوتش فول سجق فول وسجق متبل في مزيج حار"><div class="txt"><div class="name">سندوتش فول سجق</div><div class="desc">فول وسجق متبل في مزيج حار</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="سندوتش فول داونلود خلطة سرية من الفول والنكهات الخاصة"><div class="txt"><div class="name">سندوتش فول داونلود</div><div class="desc">خلطة سرية من الفول والنكهات الخاصة</div></div><div class="price"><span class="num">22.5</span><span class="cur">ج.م</span></div><button class="add" data-id="f13" data-name="سندوتش فول داونلود" data-price="22.5" aria-label="ضيف سندوتش فول داونلود للسلة">+</button></li><li class="item noprice" data-k="سندوتش فول إسكندراني بالسوسيس فول مع شرائح الهوت دوغ وخبز مصري"><div class="txt"><div class="name">سندوتش فول إسكندراني بالسوسيس</div><div class="desc">فول مع شرائح الهوت دوغ وخبز مصري</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="سندوتش فول رومي سخن فول مع جبنة رومي في خبز مصري"><div class="txt"><div class="name">سندوتش فول رومي سخن</div><div class="desc">فول مع جبنة رومي في خبز مصري</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="سندوتش فول بابا غنوج فول بلدي ممزوج ببابا غنوج"><div class="txt"><div class="name">سندوتش فول بابا غنوج</div><div class="desc">فول بلدي ممزوج ببابا غنوج</div></div><div class="price"><span class="num">13.75</span><span class="cur">ج.م</span></div><button class="add" data-id="f16" data-name="سندوتش فول بابا غنوج" data-price="13.75" aria-label="ضيف سندوتش فول بابا غنوج للسلة">+</button></li><li class="item noprice" data-k="سندوتش فول بسطرمة فول مع شرائح بسطرمة"><div class="txt"><div class="name">سندوتش فول بسطرمة</div><div class="desc">فول مع شرائح بسطرمة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="سندوتش فول نعناع فول بنكهة نعناع منعشة"><div class="txt"><div class="name">سندوتش فول نعناع</div><div class="desc">فول بنكهة نعناع منعشة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li></ul></section><section id="taameya" class="sec"><div class="sec-h"><h2>ساندوتشات الطعمية</h2><span class="count">20 صنف</span></div><div class="banner"><img src="img/taameya.jpg" width="760" height="253" loading="lazy" decoding="async" alt="سفرة فيها طعمية"></div><ul class="items"><li class="item noprice" data-k="سندويتش طعمية طعمية مصرية مقلية مقرمشة"><div class="txt"><div class="name">سندويتش طعمية</div><div class="desc">طعمية مصرية مقلية مقرمشة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="طعمية نعناع طعمية بطعم النعناع"><div class="txt"><div class="name">طعمية نعناع</div><div class="desc">طعمية بطعم النعناع</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="طعمية كيرى طعمية محشوة بجبنة كيري"><div class="txt"><div class="name">طعمية كيرى</div><div class="desc">طعمية محشوة بجبنة كيري</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="طعمية رومي طعمية مع جبنة رومي ذائبة"><div class="txt"><div class="name">طعمية رومي</div><div class="desc">طعمية مع جبنة رومي ذائبة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="طعمية موزريلا طعمية مع قلب من جبنة موزريلا ساخنة"><div class="txt"><div class="name">طعمية موزريلا</div><div class="desc">طعمية مع قلب من جبنة موزريلا ساخنة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="طعمية فيتا طعمية مقرمشة مع جبنة فيتا"><div class="txt"><div class="name">طعمية فيتا</div><div class="desc">طعمية مقرمشة مع جبنة فيتا</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="طعمية سوسيس طعمية مقرمشة مع شرائح سوسيس"><div class="txt"><div class="name">طعمية سوسيس</div><div class="desc">طعمية مقرمشة مع شرائح سوسيس</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="طعمية بسطرمة طعمية مع بسطرمة حارة"><div class="txt"><div class="name">طعمية بسطرمة</div><div class="desc">طعمية مع بسطرمة حارة</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="t8" data-name="طعمية بسطرمة" data-price="17.5" aria-label="ضيف طعمية بسطرمة للسلة">+</button></li><li class="item" data-k="طعمية لحمة مفرومة طعمية محشوة بلحم مفروم"><div class="txt"><div class="name">طعمية لحمة مفرومة</div><div class="desc">طعمية محشوة بلحم مفروم</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="t9" data-name="طعمية لحمة مفرومة" data-price="17.5" aria-label="ضيف طعمية لحمة مفرومة للسلة">+</button></li><li class="item" data-k="طعمية دونلود وصفة خاصة لطعمية الدونلود"><div class="txt"><div class="name">طعمية دونلود</div><div class="desc">وصفة خاصة لطعمية الدونلود</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="t10" data-name="طعمية دونلود" data-price="17.5" aria-label="ضيف طعمية دونلود للسلة">+</button></li><li class="item" data-k="سندوتش طعمية بيض طعمية مقرمشة مع بيض مقلي"><div class="txt"><div class="name">سندوتش طعمية بيض</div><div class="desc">طعمية مقرمشة مع بيض مقلي</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="t11" data-name="سندوتش طعمية بيض" data-price="15" aria-label="ضيف سندوتش طعمية بيض للسلة">+</button></li><li class="item" data-k="طعمية بيتزا طعمية بنكهات البيتزا مع صوص وجبن"><div class="txt"><div class="name">طعمية بيتزا</div><div class="desc">طعمية بنكهات البيتزا مع صوص وجبن</div></div><div class="price"><span class="num">30</span><span class="cur">ج.م</span></div><button class="add" data-id="t12" data-name="طعمية بيتزا" data-price="30" aria-label="ضيف طعمية بيتزا للسلة">+</button></li><li class="item" data-k="طعمية باذنجان طعمية ممزوجة بشرائح باذنجان مقلية"><div class="txt"><div class="name">طعمية باذنجان</div><div class="desc">طعمية ممزوجة بشرائح باذنجان مقلية</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="t13" data-name="طعمية باذنجان" data-price="12.5" aria-label="ضيف طعمية باذنجان للسلة">+</button></li><li class="item" data-k="طعمية شيبسى طعمية مقرمشة مع شرائح بطاطس"><div class="txt"><div class="name">طعمية شيبسى</div><div class="desc">طعمية مقرمشة مع شرائح بطاطس</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="t14" data-name="طعمية شيبسى" data-price="12.5" aria-label="ضيف طعمية شيبسى للسلة">+</button></li><li class="item" data-k="طعمية فارم طعمية فارم بوصفة خاصة"><div class="txt"><div class="name">طعمية فارم</div><div class="desc">طعمية فارم بوصفة خاصة</div></div><div class="price"><span class="num">18.75</span><span class="cur">ج.م</span></div><button class="add" data-id="t15" data-name="طعمية فارم" data-price="18.75" aria-label="ضيف طعمية فارم للسلة">+</button></li><li class="item" data-k="طعمية شيبسى باذنجان طعمية وشيبسي وباذنجان في رغيف واحد"><div class="txt"><div class="name">طعمية شيبسى باذنجان</div><div class="desc">طعمية وشيبسي وباذنجان في رغيف واحد</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="t16" data-name="طعمية شيبسى باذنجان" data-price="17.5" aria-label="ضيف طعمية شيبسى باذنجان للسلة">+</button></li><li class="item" data-k="طعمية فارم باذنجان طعمية فارم مع باذنجان مشوح"><div class="txt"><div class="name">طعمية فارم باذنجان</div><div class="desc">طعمية فارم مع باذنجان مشوح</div></div><div class="price"><span class="num">20</span><span class="cur">ج.م</span></div><button class="add" data-id="t17" data-name="طعمية فارم باذنجان" data-price="20" aria-label="ضيف طعمية فارم باذنجان للسلة">+</button></li><li class="item" data-k="مكس ختعم مزيج من أكثر من نوع طعمية"><div class="txt"><div class="name">مكس ختعم</div><div class="desc">مزيج من أكثر من نوع طعمية</div></div><div class="price"><span class="num">18.75</span><span class="cur">ج.م</span></div><button class="add" data-id="t18" data-name="مكس ختعم" data-price="18.75" aria-label="ضيف مكس ختعم للسلة">+</button></li><li class="item" data-k="طعمية بيض مقلى طعمية مقلي وبيض مقلي"><div class="txt"><div class="name">طعمية بيض مقلى</div><div class="desc">طعمية مقلي وبيض مقلي</div></div><div class="price"><span class="num">16.25</span><span class="cur">ج.م</span></div><button class="add" data-id="t19" data-name="طعمية بيض مقلى" data-price="16.25" aria-label="ضيف طعمية بيض مقلى للسلة">+</button></li><li class="item" data-k="طعمية بابا غنوج طعمية مع بابا غنوج"><div class="txt"><div class="name">طعمية بابا غنوج</div><div class="desc">طعمية مع بابا غنوج</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="t20" data-name="طعمية بابا غنوج" data-price="15" aria-label="ضيف طعمية بابا غنوج للسلة">+</button></li></ul></section><section id="farm" class="sec"><div class="sec-h"><h2>ساندوتشات الفارم</h2><span class="count">13 صنف</span></div><div class="banner"><img src="img/farm.jpg" width="760" height="253" loading="lazy" decoding="async" alt="ساندويتش فارم"><span class="badge-ill">صورة توضيحية</span></div><ul class="items"><li class="item" data-k="فارم كاتشب ساندويتش فارم مع كاتشب"><div class="txt"><div class="name">فارم كاتشب</div><div class="desc">ساندويتش فارم مع كاتشب</div></div><div class="price"><span class="num">16.25</span><span class="cur">ج.م</span></div><button class="add" data-id="a1" data-name="فارم كاتشب" data-price="16.25" aria-label="ضيف فارم كاتشب للسلة">+</button></li><li class="item" data-k="فارم مايونيز فارم مع مايونيز كريمي"><div class="txt"><div class="name">فارم مايونيز</div><div class="desc">فارم مع مايونيز كريمي</div></div><div class="price"><span class="num">18.75</span><span class="cur">ج.م</span></div><button class="add" data-id="a2" data-name="فارم مايونيز" data-price="18.75" aria-label="ضيف فارم مايونيز للسلة">+</button></li><li class="item" data-k="فارم بيض فارم مع بيض مسلوق"><div class="txt"><div class="name">فارم بيض</div><div class="desc">فارم مع بيض مسلوق</div></div><div class="price"><span class="num">21.25</span><span class="cur">ج.م</span></div><button class="add" data-id="a3" data-name="فارم بيض" data-price="21.25" aria-label="ضيف فارم بيض للسلة">+</button></li><li class="item noprice" data-k="فارم بيض مقلى فارم مع بيض مقلي بطابع بلدي"><div class="txt"><div class="name">فارم بيض مقلى</div><div class="desc">فارم مع بيض مقلي بطابع بلدي</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="فارم رومي فارم مع جبنة رومي مبشورة ذائبة"><div class="txt"><div class="name">فارم رومي</div><div class="desc">فارم مع جبنة رومي مبشورة ذائبة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="فارم نستو فارم مع جبنة نستو السايحة"><div class="txt"><div class="name">فارم نستو</div><div class="desc">فارم مع جبنة نستو السايحة</div></div><div class="price"><span class="num">22.5</span><span class="cur">ج.م</span></div><button class="add" data-id="a6" data-name="فارم نستو" data-price="22.5" aria-label="ضيف فارم نستو للسلة">+</button></li><li class="item" data-k="فارم نستو بيض مقلى فارم مع نستو وبيض مقلي"><div class="txt"><div class="name">فارم نستو بيض مقلى</div><div class="desc">فارم مع نستو وبيض مقلي</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="a7" data-name="فارم نستو بيض مقلى" data-price="31.25" aria-label="ضيف فارم نستو بيض مقلى للسلة">+</button></li><li class="item noprice" data-k="فارم موزريلا فارم محشو جبنة موزريلا"><div class="txt"><div class="name">فارم موزريلا</div><div class="desc">فارم محشو جبنة موزريلا</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="فارم بابا فارم مع طبقة بابا غنوج"><div class="txt"><div class="name">فارم بابا</div><div class="desc">فارم مع طبقة بابا غنوج</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="فارم باذنجان فارم مع شرائح باذنجان متبلة ومقلية"><div class="txt"><div class="name">فارم باذنجان</div><div class="desc">فارم مع شرائح باذنجان متبلة ومقلية</div></div><div class="price"><span class="num">18.75</span><span class="cur">ج.م</span></div><button class="add" data-id="a10" data-name="فارم باذنجان" data-price="18.75" aria-label="ضيف فارم باذنجان للسلة">+</button></li><li class="item" data-k="فارم سوسيس فارم وسوسيس بلدي"><div class="txt"><div class="name">فارم سوسيس</div><div class="desc">فارم وسوسيس بلدي</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="a11" data-name="فارم سوسيس" data-price="31.25" aria-label="ضيف فارم سوسيس للسلة">+</button></li><li class="item" data-k="فارم سوسيس موزريلا فارم مع سوسيس وجبنة موزريلا"><div class="txt"><div class="name">فارم سوسيس موزريلا</div><div class="desc">فارم مع سوسيس وجبنة موزريلا</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="a12" data-name="فارم سوسيس موزريلا" data-price="37.5" aria-label="ضيف فارم سوسيس موزريلا للسلة">+</button></li><li class="item" data-k="فارم لحمة مفرومة فارم بحشوة لحمة مفرومة متبلة"><div class="txt"><div class="name">فارم لحمة مفرومة</div><div class="desc">فارم بحشوة لحمة مفرومة متبلة</div></div><div class="price"><span class="num">27.5</span><span class="cur">ج.م</span></div><button class="add" data-id="a13" data-name="فارم لحمة مفرومة" data-price="27.5" aria-label="ضيف فارم لحمة مفرومة للسلة">+</button></li></ul></section><section id="egg" class="sec"><div class="sec-h"><h2>ساندوتشات البيض</h2><span class="count">10 صنف</span></div><div class="banner"><img src="img/egg.jpg" width="760" height="253" loading="lazy" decoding="async" alt="ساندويتش بيض"><span class="badge-ill">صورة توضيحية</span></div><ul class="items"><li class="item" data-k="سندوتش بيض بلدي بيض بلدي متبل في ساندويتش خفيف"><div class="txt"><div class="name">سندوتش بيض بلدي</div><div class="desc">بيض بلدي متبل في ساندويتش خفيف</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="e1" data-name="سندوتش بيض بلدي" data-price="15" aria-label="ضيف سندوتش بيض بلدي للسلة">+</button></li><li class="item" data-k="بيض مقلى بيض مقلي داخل رغيف بلدي"><div class="txt"><div class="name">بيض مقلى</div><div class="desc">بيض مقلي داخل رغيف بلدي</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="e2" data-name="بيض مقلى" data-price="17.5" aria-label="ضيف بيض مقلى للسلة">+</button></li><li class="item noprice" data-k="بيض لانشون مقلى بيض مقلي مع شرائح لانشون"><div class="txt"><div class="name">بيض لانشون مقلى</div><div class="desc">بيض مقلي مع شرائح لانشون</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="بيض بسطرمة بيض مقلي مع بسطرمة شرقية"><div class="txt"><div class="name">بيض بسطرمة</div><div class="desc">بيض مقلي مع بسطرمة شرقية</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="بيض رومي مقلي بيض مقلي مع جبنة رومي مبشورة وسايحة"><div class="txt"><div class="name">بيض رومي مقلي</div><div class="desc">بيض مقلي مع جبنة رومي مبشورة وسايحة</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="e5" data-name="بيض رومي مقلي" data-price="25" aria-label="ضيف بيض رومي مقلي للسلة">+</button></li><li class="item" data-k="بيض نستو سخن بيض مع جبنة نستو سايحة"><div class="txt"><div class="name">بيض نستو سخن</div><div class="desc">بيض مع جبنة نستو سايحة</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="e6" data-name="بيض نستو سخن" data-price="25" aria-label="ضيف بيض نستو سخن للسلة">+</button></li><li class="item" data-k="بيض رومي سجق بيض مع سجق وجبنة رومي"><div class="txt"><div class="name">بيض رومي سجق</div><div class="desc">بيض مع سجق وجبنة رومي</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="e7" data-name="بيض رومي سجق" data-price="31.25" aria-label="ضيف بيض رومي سجق للسلة">+</button></li><li class="item" data-k="بيض سوسيس بيض وسوسيس ساخن"><div class="txt"><div class="name">بيض سوسيس</div><div class="desc">بيض وسوسيس ساخن</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="e8" data-name="بيض سوسيس" data-price="31.25" aria-label="ضيف بيض سوسيس للسلة">+</button></li><li class="item" data-k="بيض بيتزا بيض بنكهة البيتزا مع الجبن والطماطم"><div class="txt"><div class="name">بيض بيتزا</div><div class="desc">بيض بنكهة البيتزا مع الجبن والطماطم</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="e9" data-name="بيض بيتزا" data-price="31.25" aria-label="ضيف بيض بيتزا للسلة">+</button></li><li class="item" data-k="بيض سجق سجق شهي مع بيض"><div class="txt"><div class="name">بيض سجق</div><div class="desc">سجق شهي مع بيض</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="e10" data-name="بيض سجق" data-price="25" aria-label="ضيف بيض سجق للسلة">+</button></li></ul></section><section id="cheese" class="sec"><div class="sec-h"><h2>الجبنة والجريل</h2><span class="count">17 صنف</span></div><div class="banner"><img src="img/cheese.jpg" width="760" height="253" loading="lazy" decoding="async" alt="ساندويتش جبنة"><span class="badge-ill">صورة توضيحية</span></div><ul class="items"><li class="item" data-k="جبنة سلطة جبنة بيضاء مع خضار طازج"><div class="txt"><div class="name">جبنة سلطة</div><div class="desc">جبنة بيضاء مع خضار طازج</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="c1" data-name="جبنة سلطة" data-price="15" aria-label="ضيف جبنة سلطة للسلة">+</button></li><li class="item noprice" data-k="تشيز لافرز شيدر وموزريلا ونستو"><div class="txt"><div class="name">تشيز لافرز</div><div class="desc">شيدر وموزريلا ونستو</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="جبنة رومى بارد جبنة رومي باردة"><div class="txt"><div class="name">جبنة رومى بارد</div><div class="desc">جبنة رومي باردة</div></div><div class="price"><span class="num">22.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c3" data-name="جبنة رومى بارد" data-price="22.5" aria-label="ضيف جبنة رومى بارد للسلة">+</button></li><li class="item" data-k="جبنة رومى سخن جبنة رومي سخنة سايحة في رغيف مشوي"><div class="txt"><div class="name">جبنة رومى سخن</div><div class="desc">جبنة رومي سخنة سايحة في رغيف مشوي</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="c4" data-name="جبنة رومى سخن" data-price="25" aria-label="ضيف جبنة رومى سخن للسلة">+</button></li><li class="item" data-k="رومى نستو سادة جبنة رومي مع نستو بدون إضافات"><div class="txt"><div class="name">رومى نستو سادة</div><div class="desc">جبنة رومي مع نستو بدون إضافات</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="c5" data-name="رومى نستو سادة" data-price="25" aria-label="ضيف رومى نستو سادة للسلة">+</button></li><li class="item" data-k="رومي نستو سخن رومي ونستو سخنين سايحين"><div class="txt"><div class="name">رومي نستو سخن</div><div class="desc">رومي ونستو سخنين سايحين</div></div><div class="price"><span class="num">27.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c6" data-name="رومي نستو سخن" data-price="27.5" aria-label="ضيف رومي نستو سخن للسلة">+</button></li><li class="item" data-k="شيدر مقلي جبنة شيدر مقلية مقرمشة"><div class="txt"><div class="name">شيدر مقلي</div><div class="desc">جبنة شيدر مقلية مقرمشة</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="c7" data-name="شيدر مقلي" data-price="25" aria-label="ضيف شيدر مقلي للسلة">+</button></li><li class="item" data-k="رومى سجق جبنة رومي مع سجق شرقي"><div class="txt"><div class="name">رومى سجق</div><div class="desc">جبنة رومي مع سجق شرقي</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="c8" data-name="رومى سجق" data-price="31.25" aria-label="ضيف رومى سجق للسلة">+</button></li><li class="item" data-k="رومى سجق موزريلا رومي وسجق مع موزريلا ذائبة"><div class="txt"><div class="name">رومى سجق موزريلا</div><div class="desc">رومي وسجق مع موزريلا ذائبة</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c9" data-name="رومى سجق موزريلا" data-price="37.5" aria-label="ضيف رومى سجق موزريلا للسلة">+</button></li><li class="item" data-k="رومى فارم موزريلا رومي وطعمية فارم مع موزريلا"><div class="txt"><div class="name">رومى فارم موزريلا</div><div class="desc">رومي وطعمية فارم مع موزريلا</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c10" data-name="رومى فارم موزريلا" data-price="37.5" aria-label="ضيف رومى فارم موزريلا للسلة">+</button></li><li class="item" data-k="رومي فارم سخن طعمية فارم مع جبنة رومي سخنة"><div class="txt"><div class="name">رومي فارم سخن</div><div class="desc">طعمية فارم مع جبنة رومي سخنة</div></div><div class="price"><span class="num">27.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c11" data-name="رومي فارم سخن" data-price="27.5" aria-label="ضيف رومي فارم سخن للسلة">+</button></li><li class="item" data-k="رومى قشطة جبنة رومي مع قشطة"><div class="txt"><div class="name">رومى قشطة</div><div class="desc">جبنة رومي مع قشطة</div></div><div class="price"><span class="num">21.25</span><span class="cur">ج.م</span></div><button class="add" data-id="c12" data-name="رومى قشطة" data-price="21.25" aria-label="ضيف رومى قشطة للسلة">+</button></li><li class="item" data-k="نستو نستو دوبل جبنة نستو دوبل"><div class="txt"><div class="name">نستو نستو دوبل</div><div class="desc">جبنة نستو دوبل</div></div><div class="price"><span class="num">18.75</span><span class="cur">ج.م</span></div><button class="add" data-id="c13" data-name="نستو نستو دوبل" data-price="18.75" aria-label="ضيف نستو نستو دوبل للسلة">+</button></li><li class="item" data-k="مشكل جبن مزيج من أنواع جبن مختلفة"><div class="txt"><div class="name">مشكل جبن</div><div class="desc">مزيج من أنواع جبن مختلفة</div></div><div class="price"><span class="num">35</span><span class="cur">ج.م</span></div><button class="add" data-id="c14" data-name="مشكل جبن" data-price="35" aria-label="ضيف مشكل جبن للسلة">+</button></li><li class="item" data-k="رومي لانشون سخن رومي ولانشون سخنين في رغيف مشوي"><div class="txt"><div class="name">رومي لانشون سخن</div><div class="desc">رومي ولانشون سخنين في رغيف مشوي</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="c15" data-name="رومي لانشون سخن" data-price="31.25" aria-label="ضيف رومي لانشون سخن للسلة">+</button></li><li class="item" data-k="رومي لانشون موزريلا رومي ولانشون وموزريلا ذائبة"><div class="txt"><div class="name">رومي لانشون موزريلا</div><div class="desc">رومي ولانشون وموزريلا ذائبة</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c16" data-name="رومي لانشون موزريلا" data-price="37.5" aria-label="ضيف رومي لانشون موزريلا للسلة">+</button></li><li class="item" data-k="جبنة رومي مقلية جبنة رومي مقلية بقرمشة ذهبية"><div class="txt"><div class="name">جبنة رومي مقلية</div><div class="desc">جبنة رومي مقلية بقرمشة ذهبية</div></div><div class="price"><span class="num">27.5</span><span class="cur">ج.م</span></div><button class="add" data-id="c17" data-name="جبنة رومي مقلية" data-price="27.5" aria-label="ضيف جبنة رومي مقلية للسلة">+</button></li></ul></section><section id="mahrosa" class="sec"><div class="sec-h"><h2>مهروسة وحوادق</h2><span class="count">4 صنف</span></div><div class="banner"><img src="img/mahrosa.jpg" width="760" height="253" loading="lazy" decoding="async" alt="بابا غنوج / مهروسة"></div><ul class="items"><li class="item" data-k="سندوتش شيبسى شرائح بطاطس مقرمشة داخل رغيف"><div class="txt"><div class="name">سندوتش شيبسى</div><div class="desc">شرائح بطاطس مقرمشة داخل رغيف</div></div><div class="price"><span class="num">11.25</span><span class="cur">ج.م</span></div><button class="add" data-id="m1" data-name="سندوتش شيبسى" data-price="11.25" aria-label="ضيف سندوتش شيبسى للسلة">+</button></li><li class="item" data-k="سندوتش شيبسى باذنجان شيبسي مع شرائح باذنجان متبلة"><div class="txt"><div class="name">سندوتش شيبسى باذنجان</div><div class="desc">شيبسي مع شرائح باذنجان متبلة</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="m2" data-name="سندوتش شيبسى باذنجان" data-price="15" aria-label="ضيف سندوتش شيبسى باذنجان للسلة">+</button></li><li class="item" data-k="سندوتش باذنجان شرائح باذنجان مقلية مع ثوم وتوابل"><div class="txt"><div class="name">سندوتش باذنجان</div><div class="desc">شرائح باذنجان مقلية مع ثوم وتوابل</div></div><div class="price"><span class="num">9.38</span><span class="cur">ج.م</span></div><button class="add" data-id="m3" data-name="سندوتش باذنجان" data-price="9.38" aria-label="ضيف سندوتش باذنجان للسلة">+</button></li><li class="item" data-k="سندوتش بابا غنوج بابا غنوج ناعم ومشوي"><div class="txt"><div class="name">سندوتش بابا غنوج</div><div class="desc">بابا غنوج ناعم ومشوي</div></div><div class="price"><span class="num">13.75</span><span class="cur">ج.م</span></div><button class="add" data-id="m4" data-name="سندوتش بابا غنوج" data-price="13.75" aria-label="ضيف سندوتش بابا غنوج للسلة">+</button></li></ul></section><section id="green" class="sec"><div class="sec-h"><h2>جرين برجر</h2><span class="count">3 صنف</span></div><ul class="items"><li class="item" data-k="جرين برجر سادة برجر طعمية سادة"><div class="txt"><div class="name">جرين برجر سادة</div><div class="desc">برجر طعمية سادة</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="g1" data-name="جرين برجر سادة" data-price="31.25" aria-label="ضيف جرين برجر سادة للسلة">+</button></li><li class="item" data-k="جرين برجر بيض مقلى طعمية مع بيض مقلي"><div class="txt"><div class="name">جرين برجر بيض مقلى</div><div class="desc">طعمية مع بيض مقلي</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="g2" data-name="جرين برجر بيض مقلى" data-price="37.5" aria-label="ضيف جرين برجر بيض مقلى للسلة">+</button></li><li class="item" data-k="جرين برجر كيرى طعمية محشوة بجبنة كيري"><div class="txt"><div class="name">جرين برجر كيرى</div><div class="desc">طعمية محشوة بجبنة كيري</div></div><div class="price"><span class="num">43.75</span><span class="cur">ج.م</span></div><button class="add" data-id="g3" data-name="جرين برجر كيرى" data-price="43.75" aria-label="ضيف جرين برجر كيرى للسلة">+</button></li></ul></section><section id="disk" class="sec"><div class="sec-h"><h2>أقراص الطعمية</h2><span class="count">13 صنف</span></div><ul class="items"><li class="item" data-k="قرص صغير طعمية مقلية ومقرمشة"><div class="txt"><div class="name">قرص صغير</div><div class="desc">طعمية مقلية ومقرمشة</div></div><div class="price"><span class="num">1.56</span><span class="cur">ج.م</span></div><button class="add" data-id="d1" data-name="قرص صغير" data-price="1.56" aria-label="ضيف قرص صغير للسلة">+</button></li><li class="item" data-k="قرص سادة قرص طعمية مقرمش بدون حشو"><div class="txt"><div class="name">قرص سادة</div><div class="desc">قرص طعمية مقرمش بدون حشو</div></div><div class="price"><span class="num">3.75</span><span class="cur">ج.م</span></div><button class="add" data-id="d2" data-name="قرص سادة" data-price="3.75" aria-label="ضيف قرص سادة للسلة">+</button></li><li class="item" data-k="قرص محشية قرص طعمية محشو بالخضار أو الحمص"><div class="txt"><div class="name">قرص محشية</div><div class="desc">قرص طعمية محشو بالخضار أو الحمص</div></div><div class="price"><span class="num">5</span><span class="cur">ج.م</span></div><button class="add" data-id="d3" data-name="قرص محشية" data-price="5" aria-label="ضيف قرص محشية للسلة">+</button></li><li class="item" data-k="قرص نعناع طعمية بنكهة النعناع"><div class="txt"><div class="name">قرص نعناع</div><div class="desc">طعمية بنكهة النعناع</div></div><div class="price"><span class="num">5</span><span class="cur">ج.م</span></div><button class="add" data-id="d4" data-name="قرص نعناع" data-price="5" aria-label="ضيف قرص نعناع للسلة">+</button></li><li class="item" data-k="قرص كيرى طعمية محشوة بجبنة كيري"><div class="txt"><div class="name">قرص كيرى</div><div class="desc">طعمية محشوة بجبنة كيري</div></div><div class="price"><span class="num">11.25</span><span class="cur">ج.م</span></div><button class="add" data-id="d5" data-name="قرص كيرى" data-price="11.25" aria-label="ضيف قرص كيرى للسلة">+</button></li><li class="item" data-k="قرص رومي طعمية بجبنة رومي ذائبة"><div class="txt"><div class="name">قرص رومي</div><div class="desc">طعمية بجبنة رومي ذائبة</div></div><div class="price"><span class="num">10</span><span class="cur">ج.م</span></div><button class="add" data-id="d6" data-name="قرص رومي" data-price="10" aria-label="ضيف قرص رومي للسلة">+</button></li><li class="item" data-k="قرص موزريلا طعمية بحشو جبنة موزريلا"><div class="txt"><div class="name">قرص موزريلا</div><div class="desc">طعمية بحشو جبنة موزريلا</div></div><div class="price"><span class="num">10</span><span class="cur">ج.م</span></div><button class="add" data-id="d7" data-name="قرص موزريلا" data-price="10" aria-label="ضيف قرص موزريلا للسلة">+</button></li><li class="item" data-k="قرص ليمون معصفر طعمية بلمسة حموضة"><div class="txt"><div class="name">قرص ليمون معصفر</div><div class="desc">طعمية بلمسة حموضة</div></div><div class="price"><span class="num">8.75</span><span class="cur">ج.م</span></div><button class="add" data-id="d8" data-name="قرص ليمون معصفر" data-price="8.75" aria-label="ضيف قرص ليمون معصفر للسلة">+</button></li><li class="item" data-k="قرص خيار مخلل طعمية محشوة بخيار مخلل"><div class="txt"><div class="name">قرص خيار مخلل</div><div class="desc">طعمية محشوة بخيار مخلل</div></div><div class="price"><span class="num">6.25</span><span class="cur">ج.م</span></div><button class="add" data-id="d9" data-name="قرص خيار مخلل" data-price="6.25" aria-label="ضيف قرص خيار مخلل للسلة">+</button></li><li class="item" data-k="قرص زيتون مخلل قرص طعمية محشي بزيتون مخلل"><div class="txt"><div class="name">قرص زيتون مخلل</div><div class="desc">قرص طعمية محشي بزيتون مخلل</div></div><div class="price"><span class="num">6.25</span><span class="cur">ج.م</span></div><button class="add" data-id="d10" data-name="قرص زيتون مخلل" data-price="6.25" aria-label="ضيف قرص زيتون مخلل للسلة">+</button></li><li class="item" data-k="قرص سوسيس طعمية محشوة بقطع سجق"><div class="txt"><div class="name">قرص سوسيس</div><div class="desc">طعمية محشوة بقطع سجق</div></div><div class="price"><span class="num">10</span><span class="cur">ج.م</span></div><button class="add" data-id="d11" data-name="قرص سوسيس" data-price="10" aria-label="ضيف قرص سوسيس للسلة">+</button></li><li class="item" data-k="قرص لحمة مفرومة طعمية بحشو لحمة مفرومة"><div class="txt"><div class="name">قرص لحمة مفرومة</div><div class="desc">طعمية بحشو لحمة مفرومة</div></div><div class="price"><span class="num">10</span><span class="cur">ج.م</span></div><button class="add" data-id="d12" data-name="قرص لحمة مفرومة" data-price="10" aria-label="ضيف قرص لحمة مفرومة للسلة">+</button></li><li class="item" data-k="قرص بسطرمة طعمية محشوة بشرائح بسطرمة حارة"><div class="txt"><div class="name">قرص بسطرمة</div><div class="desc">طعمية محشوة بشرائح بسطرمة حارة</div></div><div class="price"><span class="num">10</span><span class="cur">ج.م</span></div><button class="add" data-id="d13" data-name="قرص بسطرمة" data-price="10" aria-label="ضيف قرص بسطرمة للسلة">+</button></li></ul></section><section id="sweet" class="sec"><div class="sec-h"><h2>الساندوتشات الحلو</h2><span class="count">10 صنف</span></div><div class="banner"><img src="img/sweet.jpg" width="760" height="253" loading="lazy" decoding="async" alt="ساندويتش حلو"><span class="badge-ill">صورة توضيحية</span></div><ul class="items"><li class="item" data-k="حلاوة سادة حلاوة طحينية بلدي في رغيف"><div class="txt"><div class="name">حلاوة سادة</div><div class="desc">حلاوة طحينية بلدي في رغيف</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="s1" data-name="حلاوة سادة" data-price="15" aria-label="ضيف حلاوة سادة للسلة">+</button></li><li class="item" data-k="حلاوة قشطة حلاوة طحينية مع قشطة"><div class="txt"><div class="name">حلاوة قشطة</div><div class="desc">حلاوة طحينية مع قشطة</div></div><div class="price"><span class="num">20</span><span class="cur">ج.م</span></div><button class="add" data-id="s2" data-name="حلاوة قشطة" data-price="20" aria-label="ضيف حلاوة قشطة للسلة">+</button></li><li class="item" data-k="مربى سادة مربى فواكه داخل رغيف بلدي"><div class="txt"><div class="name">مربى سادة</div><div class="desc">مربى فواكه داخل رغيف بلدي</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="s3" data-name="مربى سادة" data-price="15" aria-label="ضيف مربى سادة للسلة">+</button></li><li class="item" data-k="مربى قشطة مربى مع قشطة كريمية"><div class="txt"><div class="name">مربى قشطة</div><div class="desc">مربى مع قشطة كريمية</div></div><div class="price"><span class="num">20</span><span class="cur">ج.م</span></div><button class="add" data-id="s4" data-name="مربى قشطة" data-price="20" aria-label="ضيف مربى قشطة للسلة">+</button></li><li class="item" data-k="عسل سادة عسل نقي بلدي"><div class="txt"><div class="name">عسل سادة</div><div class="desc">عسل نقي بلدي</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="s5" data-name="عسل سادة" data-price="15" aria-label="ضيف عسل سادة للسلة">+</button></li><li class="item" data-k="عسل قشطة عسل مع قشطة"><div class="txt"><div class="name">عسل قشطة</div><div class="desc">عسل مع قشطة</div></div><div class="price"><span class="num">20</span><span class="cur">ج.م</span></div><button class="add" data-id="s6" data-name="عسل قشطة" data-price="20" aria-label="ضيف عسل قشطة للسلة">+</button></li><li class="item" data-k="ديناميت حلو وصفة خاصة تجمع الحلاوة والمفاجأة"><div class="txt"><div class="name">ديناميت حلو</div><div class="desc">وصفة خاصة تجمع الحلاوة والمفاجأة</div></div><div class="price"><span class="num">22.5</span><span class="cur">ج.م</span></div><button class="add" data-id="s7" data-name="ديناميت حلو" data-price="22.5" aria-label="ضيف ديناميت حلو للسلة">+</button></li><li class="item" data-k="حلاوة مربى حلاوة ومربى في مزيج كلاسيكي"><div class="txt"><div class="name">حلاوة مربى</div><div class="desc">حلاوة ومربى في مزيج كلاسيكي</div></div><div class="price"><span class="num">20</span><span class="cur">ج.م</span></div><button class="add" data-id="s8" data-name="حلاوة مربى" data-price="20" aria-label="ضيف حلاوة مربى للسلة">+</button></li><li class="item" data-k="قشطة سادة قشطة ناعمة بدون إضافات"><div class="txt"><div class="name">قشطة سادة</div><div class="desc">قشطة ناعمة بدون إضافات</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="s9" data-name="قشطة سادة" data-price="15" aria-label="ضيف قشطة سادة للسلة">+</button></li><li class="item" data-k="غيبوبة حلاوة وقشطة ومربى وعسل"><div class="txt"><div class="name">غيبوبة</div><div class="desc">حلاوة وقشطة ومربى وعسل</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="s10" data-name="غيبوبة" data-price="25" aria-label="ضيف غيبوبة للسلة">+</button></li></ul></section><section id="roll" class="sec"><div class="sec-h"><h2>ختعم رول</h2><span class="count">26 صنف</span></div><div class="banner"><img src="img/roll.jpg" width="760" height="253" loading="lazy" decoding="async" alt="رول"><span class="badge-ill">صورة توضيحية</span></div><ul class="items"><li class="item" data-k="سوسيس رول سوسيس ملفوف داخل خبز رول"><div class="txt"><div class="name">سوسيس رول</div><div class="desc">سوسيس ملفوف داخل خبز رول</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="r1" data-name="سوسيس رول" data-price="31.25" aria-label="ضيف سوسيس رول للسلة">+</button></li><li class="item" data-k="سوسيس ختعم رول سوسيس ختعم المميز داخل خبز رول"><div class="txt"><div class="name">سوسيس ختعم رول</div><div class="desc">سوسيس ختعم المميز داخل خبز رول</div></div><div class="price"><span class="num">43.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r2" data-name="سوسيس ختعم رول" data-price="43.75" aria-label="ضيف سوسيس ختعم رول للسلة">+</button></li><li class="item" data-k="بيض سوسيس رول سجق هوت دوج مع بيض داخل رول"><div class="txt"><div class="name">بيض سوسيس رول</div><div class="desc">سجق هوت دوج مع بيض داخل رول</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r3" data-name="بيض سوسيس رول" data-price="37.5" aria-label="ضيف بيض سوسيس رول للسلة">+</button></li><li class="item" data-k="سوبر سوبريم بيف رول بيف مع جبن وخضار"><div class="txt"><div class="name">سوبر سوبريم بيف</div><div class="desc">رول بيف مع جبن وخضار</div></div><div class="price"><span class="num">56.25</span><span class="cur">ج.م</span></div><button class="add" data-id="r4" data-name="سوبر سوبريم بيف" data-price="56.25" aria-label="ضيف سوبر سوبريم بيف للسلة">+</button></li><li class="item" data-k="سوبر سوبريم فراخ رول دجاج متبل مع جبن وصوصات"><div class="txt"><div class="name">سوبر سوبريم فراخ</div><div class="desc">رول دجاج متبل مع جبن وصوصات</div></div><div class="price"><span class="num">62.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r5" data-name="سوبر سوبريم فراخ" data-price="62.5" aria-label="ضيف سوبر سوبريم فراخ للسلة">+</button></li><li class="item" data-k="فارم موزريلا رول رول نباتي بطعمية وموزريلا"><div class="txt"><div class="name">فارم موزريلا رول</div><div class="desc">رول نباتي بطعمية وموزريلا</div></div><div class="price"><span class="num">33.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r6" data-name="فارم موزريلا رول" data-price="33.75" aria-label="ضيف فارم موزريلا رول للسلة">+</button></li><li class="item" data-k="فارم رومي سخن رول رول طعمية مع جبنة رومي سخنة"><div class="txt"><div class="name">فارم رومي سخن رول</div><div class="desc">رول طعمية مع جبنة رومي سخنة</div></div><div class="price"><span class="num">40</span><span class="cur">ج.م</span></div><button class="add" data-id="r7" data-name="فارم رومي سخن رول" data-price="40" aria-label="ضيف فارم رومي سخن رول للسلة">+</button></li><li class="item" data-k="فارم رومي موزاريلا رول رومي وموزريلا مع طعمية"><div class="txt"><div class="name">فارم رومي موزاريلا رول</div><div class="desc">رومي وموزريلا مع طعمية</div></div><div class="price"><span class="num">47.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r8" data-name="فارم رومي موزاريلا رول" data-price="47.5" aria-label="ضيف فارم رومي موزاريلا رول للسلة">+</button></li><li class="item" data-k="رومي سجق موزريلا رول رومي وسجق وموزريلا في رول"><div class="txt"><div class="name">رومي سجق موزريلا رول</div><div class="desc">رومي وسجق وموزريلا في رول</div></div><div class="price"><span class="num">56.25</span><span class="cur">ج.م</span></div><button class="add" data-id="r9" data-name="رومي سجق موزريلا رول" data-price="56.25" aria-label="ضيف رومي سجق موزريلا رول للسلة">+</button></li><li class="item" data-k="فارم نستو بيض مقلی رول طعمية نستو مع بيض مقلي"><div class="txt"><div class="name">فارم نستو بيض مقلی رول</div><div class="desc">طعمية نستو مع بيض مقلي</div></div><div class="price"><span class="num">40</span><span class="cur">ج.م</span></div><button class="add" data-id="r10" data-name="فارم نستو بيض مقلی رول" data-price="40" aria-label="ضيف فارم نستو بيض مقلی رول للسلة">+</button></li><li class="item" data-k="رومي سجق رول رول جبنة رومي مع سجق بلدي"><div class="txt"><div class="name">رومي سجق رول</div><div class="desc">رول جبنة رومي مع سجق بلدي</div></div><div class="price"><span class="num">46.25</span><span class="cur">ج.م</span></div><button class="add" data-id="r11" data-name="رومي سجق رول" data-price="46.25" aria-label="ضيف رومي سجق رول للسلة">+</button></li><li class="item" data-k="رومي بسطرمة رول رول جبنة رومي مع بسطرمة حارة"><div class="txt"><div class="name">رومي بسطرمة رول</div><div class="desc">رول جبنة رومي مع بسطرمة حارة</div></div><div class="price"><span class="num">46.25</span><span class="cur">ج.م</span></div><button class="add" data-id="r12" data-name="رومي بسطرمة رول" data-price="46.25" aria-label="ضيف رومي بسطرمة رول للسلة">+</button></li><li class="item" data-k="رومي نستو رول رول جبنة نستو مع رومي في عيش محمص"><div class="txt"><div class="name">رومي نستو رول</div><div class="desc">رول جبنة نستو مع رومي في عيش محمص</div></div><div class="price"><span class="num">40</span><span class="cur">ج.م</span></div><button class="add" data-id="r13" data-name="رومي نستو رول" data-price="40" aria-label="ضيف رومي نستو رول للسلة">+</button></li><li class="item" data-k="شيدر مقلي رول رول مغطى بجبنة شيدر مقلية"><div class="txt"><div class="name">شيدر مقلي رول</div><div class="desc">رول مغطى بجبنة شيدر مقلية</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r14" data-name="شيدر مقلي رول" data-price="37.5" aria-label="ضيف شيدر مقلي رول للسلة">+</button></li><li class="item" data-k="بيض بيتزا رول رول بطعم البيتزا مع بيض وصوص وجبن"><div class="txt"><div class="name">بيض بيتزا رول</div><div class="desc">رول بطعم البيتزا مع بيض وصوص وجبن</div></div><div class="price"><span class="num">47.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r15" data-name="بيض بيتزا رول" data-price="47.5" aria-label="ضيف بيض بيتزا رول للسلة">+</button></li><li class="item noprice" data-k="رول نباتي بالطعمية والبيض رول طعمية مع بيض مقلي"><div class="txt"><div class="name">رول نباتي بالطعمية والبيض</div><div class="desc">رول طعمية مع بيض مقلي</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="كفتة رول رول كفتة مشوية مع طحينة وخضروات"><div class="txt"><div class="name">كفتة رول</div><div class="desc">رول كفتة مشوية مع طحينة وخضروات</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r17" data-name="كفتة رول" data-price="68.75" aria-label="ضيف كفتة رول للسلة">+</button></li><li class="item" data-k="بانيه رول رول دجاج بانيه مقرمش مع صوصات وجبن"><div class="txt"><div class="name">بانيه رول</div><div class="desc">رول دجاج بانيه مقرمش مع صوصات وجبن</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r18" data-name="بانيه رول" data-price="68.75" aria-label="ضيف بانيه رول للسلة">+</button></li><li class="item" data-k="استربس رول شرائح دجاج استربس داخل رول"><div class="txt"><div class="name">استربس رول</div><div class="desc">شرائح دجاج استربس داخل رول</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r19" data-name="استربس رول" data-price="68.75" aria-label="ضيف استربس رول للسلة">+</button></li><li class="item" data-k="كوردن بلو رول دجاج كوردن بلو محشو بالجبنة"><div class="txt"><div class="name">كوردن بلو رول</div><div class="desc">دجاج كوردن بلو محشو بالجبنة</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r20" data-name="كوردن بلو رول" data-price="68.75" aria-label="ضيف كوردن بلو رول للسلة">+</button></li><li class="item" data-k="مشكل جبن رول رول محشو بمزيج من أنواع الجبنة"><div class="txt"><div class="name">مشكل جبن رول</div><div class="desc">رول محشو بمزيج من أنواع الجبنة</div></div><div class="price"><span class="num">56.25</span><span class="cur">ج.م</span></div><button class="add" data-id="r21" data-name="مشكل جبن رول" data-price="56.25" aria-label="ضيف مشكل جبن رول للسلة">+</button></li><li class="item" data-k="فارم سوسيس رول رول فارم سوسيس"><div class="txt"><div class="name">فارم سوسيس رول</div><div class="desc">رول فارم سوسيس</div></div><div class="price"><span class="num">43.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r22" data-name="فارم سوسيس رول" data-price="43.75" aria-label="ضيف فارم سوسيس رول للسلة">+</button></li><li class="item" data-k="فارم سوسيس موزريلا رول رول سوسيس مقطع مع بطاطس وموزاريلا"><div class="txt"><div class="name">فارم سوسيس موزريلا رول</div><div class="desc">رول سوسيس مقطع مع بطاطس وموزاريلا</div></div><div class="price"><span class="num">50</span><span class="cur">ج.م</span></div><button class="add" data-id="r23" data-name="فارم سوسيس موزريلا رول" data-price="50" aria-label="ضيف فارم سوسيس موزريلا رول للسلة">+</button></li><li class="item" data-k="بيض بسطرمة رول شرائح بسطرمة مع بيض داخل رول"><div class="txt"><div class="name">بيض بسطرمة رول</div><div class="desc">شرائح بسطرمة مع بيض داخل رول</div></div><div class="price"><span class="num">43.75</span><span class="cur">ج.م</span></div><button class="add" data-id="r24" data-name="بيض بسطرمة رول" data-price="43.75" aria-label="ضيف بيض بسطرمة رول للسلة">+</button></li><li class="item" data-k="طعمية بيتزا رول رول طعمية بنكهات البيتزا"><div class="txt"><div class="name">طعمية بيتزا رول</div><div class="desc">رول طعمية بنكهات البيتزا</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r25" data-name="طعمية بيتزا رول" data-price="37.5" aria-label="ضيف طعمية بيتزا رول للسلة">+</button></li><li class="item" data-k="فارم رول سادة رول بطاطس"><div class="txt"><div class="name">فارم رول سادة</div><div class="desc">رول بطاطس</div></div><div class="price"><span class="num">27.5</span><span class="cur">ج.م</span></div><button class="add" data-id="r26" data-name="فارم رول سادة" data-price="27.5" aria-label="ضيف فارم رول سادة للسلة">+</button></li></ul></section><section id="meat" class="sec"><div class="sec-h"><h2>اللحوم والفراخ</h2><span class="count">6 صنف</span></div><ul class="items"><li class="item" data-k="كفتة سندويتش كفتة مشوية على الفحم مع طحينة وخضار"><div class="txt"><div class="name">كفتة سندويتش</div><div class="desc">كفتة مشوية على الفحم مع طحينة وخضار</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="n1" data-name="كفتة سندويتش" data-price="68.75" aria-label="ضيف كفتة سندويتش للسلة">+</button></li><li class="item" data-k="فيليه دجاج بانيه مقرمش مع مايونيز وخس"><div class="txt"><div class="name">فيليه دجاج</div><div class="desc">بانيه مقرمش مع مايونيز وخس</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="n2" data-name="فيليه دجاج" data-price="68.75" aria-label="ضيف فيليه دجاج للسلة">+</button></li><li class="item" data-k="شرائح دجاج دجاج مقرمش مع صوص خاص وخضروات"><div class="txt"><div class="name">شرائح دجاج</div><div class="desc">دجاج مقرمش مع صوص خاص وخضروات</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="n3" data-name="شرائح دجاج" data-price="68.75" aria-label="ضيف شرائح دجاج للسلة">+</button></li><li class="item" data-k="كوردن بلو سندويتش دجاج محشي بالجبنة واللانشون"><div class="txt"><div class="name">كوردن بلو سندويتش</div><div class="desc">دجاج محشي بالجبنة واللانشون</div></div><div class="price"><span class="num">68.75</span><span class="cur">ج.م</span></div><button class="add" data-id="n4" data-name="كوردن بلو سندويتش" data-price="68.75" aria-label="ضيف كوردن بلو سندويتش للسلة">+</button></li><li class="item" data-k="هوت دوج سندويتش هوت دوج مشوي مع صوصات"><div class="txt"><div class="name">هوت دوج سندويتش</div><div class="desc">هوت دوج مشوي مع صوصات</div></div><div class="price"><span class="num">56.25</span><span class="cur">ج.م</span></div><button class="add" data-id="n5" data-name="هوت دوج سندويتش" data-price="56.25" aria-label="ضيف هوت دوج سندويتش للسلة">+</button></li><li class="item" data-k="بيف برجر سندويتش برجر لحم مشوي مع خس وطماطم وصوص"><div class="txt"><div class="name">بيف برجر سندويتش</div><div class="desc">برجر لحم مشوي مع خس وطماطم وصوص</div></div><div class="price"><span class="num">62.5</span><span class="cur">ج.م</span></div><button class="add" data-id="n6" data-name="بيف برجر سندويتش" data-price="62.5" aria-label="ضيف بيف برجر سندويتش للسلة">+</button></li></ul></section><section id="plate" class="sec"><div class="sec-h"><h2>أطباق الحادق والحلو</h2><span class="count">12 صنف</span></div><div class="banner"><img src="img/plate.jpg" width="760" height="253" loading="lazy" decoding="async" alt="أطباق من المطعم"></div><ul class="items"><li class="item" data-k="طبق شيبسي شرائح بطاطس مقرمشة مقلية"><div class="txt"><div class="name">طبق شيبسي</div><div class="desc">شرائح بطاطس مقرمشة مقلية</div></div><div class="price"><span class="num">10</span><span class="cur">ج.م</span></div><button class="add" data-id="p1" data-name="طبق شيبسي" data-price="10" aria-label="ضيف طبق شيبسي للسلة">+</button></li><li class="item" data-k="طبق فارم طبق بطاطس مقلية"><div class="txt"><div class="name">طبق فارم</div><div class="desc">طبق بطاطس مقلية</div></div><div class="price"><span class="num">17.5</span><span class="cur">ج.م</span></div><button class="add" data-id="p2" data-name="طبق فارم" data-price="17.5" aria-label="ضيف طبق فارم للسلة">+</button></li><li class="item" data-k="طبق بيض مقلى عدد 2 بيضة"><div class="txt"><div class="name">طبق بيض مقلى</div><div class="desc">عدد 2 بيضة</div></div><div class="price"><span class="num">22.5</span><span class="cur">ج.م</span></div><button class="add" data-id="p3" data-name="طبق بيض مقلى" data-price="22.5" aria-label="ضيف طبق بيض مقلى للسلة">+</button></li><li class="item" data-k="طبق بيض لانشون عدد 1 بيضة"><div class="txt"><div class="name">طبق بيض لانشون</div><div class="desc">عدد 1 بيضة</div></div><div class="price"><span class="num">20</span><span class="cur">ج.م</span></div><button class="add" data-id="p4" data-name="طبق بيض لانشون" data-price="20" aria-label="ضيف طبق بيض لانشون للسلة">+</button></li><li class="item" data-k="طبق بيض بسطرمة عدد 1 بيضة"><div class="txt"><div class="name">طبق بيض بسطرمة</div><div class="desc">عدد 1 بيضة</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="p5" data-name="طبق بيض بسطرمة" data-price="25" aria-label="ضيف طبق بيض بسطرمة للسلة">+</button></li><li class="item" data-k="طبق بيض شكشوكة عدد 2 بيضة"><div class="txt"><div class="name">طبق بيض شكشوكة</div><div class="desc">عدد 2 بيضة</div></div><div class="price"><span class="num">22.5</span><span class="cur">ج.م</span></div><button class="add" data-id="p6" data-name="طبق بيض شكشوكة" data-price="22.5" aria-label="ضيف طبق بيض شكشوكة للسلة">+</button></li><li class="item" data-k="طبق بيض رومي مقلى بيض مقلي مع جبنة رومي مبشورة"><div class="txt"><div class="name">طبق بيض رومي مقلى</div><div class="desc">بيض مقلي مع جبنة رومي مبشورة</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="p7" data-name="طبق بيض رومي مقلى" data-price="25" aria-label="ضيف طبق بيض رومي مقلى للسلة">+</button></li><li class="item" data-k="طبق بيض رومي سجق بيض وجبنة رومي وسجق شرقي"><div class="txt"><div class="name">طبق بيض رومي سجق</div><div class="desc">بيض وجبنة رومي وسجق شرقي</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="p8" data-name="طبق بيض رومي سجق" data-price="31.25" aria-label="ضيف طبق بيض رومي سجق للسلة">+</button></li><li class="item" data-k="طبق حلاوة قشطة حلاوة بالقشطة"><div class="txt"><div class="name">طبق حلاوة قشطة</div><div class="desc">حلاوة بالقشطة</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="p9" data-name="طبق حلاوة قشطة" data-price="31.25" aria-label="ضيف طبق حلاوة قشطة للسلة">+</button></li><li class="item" data-k="طبق مربى قشطة مربى فواكه مع قشطة ناعمة"><div class="txt"><div class="name">طبق مربى قشطة</div><div class="desc">مربى فواكه مع قشطة ناعمة</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="p10" data-name="طبق مربى قشطة" data-price="31.25" aria-label="ضيف طبق مربى قشطة للسلة">+</button></li><li class="item" data-k="طبق ديناميت طبق بتتبيلة ديناميت حارة"><div class="txt"><div class="name">طبق ديناميت</div><div class="desc">طبق بتتبيلة ديناميت حارة</div></div><div class="price"><span class="num">37.5</span><span class="cur">ج.م</span></div><button class="add" data-id="p11" data-name="طبق ديناميت" data-price="37.5" aria-label="ضيف طبق ديناميت للسلة">+</button></li><li class="item" data-k="طبق عسل قشطة عسل نحل طبيعي مع قشطة"><div class="txt"><div class="name">طبق عسل قشطة</div><div class="desc">عسل نحل طبيعي مع قشطة</div></div><div class="price"><span class="num">31.25</span><span class="cur">ج.م</span></div><button class="add" data-id="p12" data-name="طبق عسل قشطة" data-price="31.25" aria-label="ضيف طبق عسل قشطة للسلة">+</button></li></ul></section><section id="box" class="sec"><div class="sec-h"><h2>العلب</h2><span class="count">11 صنف</span></div><ul class="items"><li class="item noprice" data-k="علبة فول فول بلدي متبل بزيت وليمون"><div class="txt"><div class="name">علبة فول</div><div class="desc">فول بلدي متبل بزيت وليمون</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة فول زيت حار فول بلدي حار بفلفل وشطة"><div class="txt"><div class="name">علبة فول زيت حار</div><div class="desc">فول بلدي حار بفلفل وشطة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة فول صلصة فول مع صلصة طماطم"><div class="txt"><div class="name">علبة فول صلصة</div><div class="desc">فول مع صلصة طماطم</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة فول سجق فول مع سجق بلدي مطهو"><div class="txt"><div class="name">علبة فول سجق</div><div class="desc">فول مع سجق بلدي مطهو</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة فول زيتون فول مطهو بالسمنة البلدية"><div class="txt"><div class="name">علبة فول زيتون</div><div class="desc">فول مطهو بالسمنة البلدية</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة بابا غنوج باذنجان مشوي وصوص طحينة"><div class="txt"><div class="name">علبة بابا غنوج</div><div class="desc">باذنجان مشوي وصوص طحينة</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة جبنة سلطة جبنة بيضاء مع خضار وزيت زيتون"><div class="txt"><div class="name">علبة جبنة سلطة</div><div class="desc">جبنة بيضاء مع خضار وزيت زيتون</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item noprice" data-k="علبة مخلل تشكيلة من المخللات"><div class="txt"><div class="name">علبة مخلل</div><div class="desc">تشكيلة من المخللات</div></div><div class="price"><span class="na" title="الصنف مش متسعّر على منيو طلبات">عند الفرع</span></div></li><li class="item" data-k="علبة عجينة طعمية كبير خليط طازج من عجينة الطعمية"><div class="txt"><div class="name">علبة عجينة طعمية كبير</div><div class="desc">خليط طازج من عجينة الطعمية</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="b9" data-name="علبة عجينة طعمية كبير" data-price="12.5" aria-label="ضيف علبة عجينة طعمية كبير للسلة">+</button></li><li class="item" data-k="علبة باذنجان كبيرة باذنجان"><div class="txt"><div class="name">علبة باذنجان كبيرة</div><div class="desc">باذنجان</div></div><div class="price"><span class="num">7.5</span><span class="cur">ج.م</span></div><button class="add" data-id="b10" data-name="علبة باذنجان كبيرة" data-price="7.5" aria-label="ضيف علبة باذنجان كبيرة للسلة">+</button></li><li class="item" data-k="علبة كبيرة ليمون معصفر ليمون معصفر"><div class="txt"><div class="name">علبة كبيرة ليمون معصفر</div><div class="desc">ليمون معصفر</div></div><div class="price"><span class="num">7.5</span><span class="cur">ج.م</span></div><button class="add" data-id="b11" data-name="علبة كبيرة ليمون معصفر" data-price="7.5" aria-label="ضيف علبة كبيرة ليمون معصفر للسلة">+</button></li></ul></section><section id="drink" class="sec"><div class="sec-h"><h2>مشروبات</h2><span class="count">5 صنف</span></div><ul class="items"><li class="item" data-k="ماء كبير زجاجة مياه"><div class="txt"><div class="name">ماء كبير</div><div class="desc">زجاجة مياه</div></div><div class="price"><span class="num">15</span><span class="cur">ج.م</span></div><button class="add" data-id="k1" data-name="ماء كبير" data-price="15" aria-label="ضيف ماء كبير للسلة">+</button></li><li class="item" data-k="ماء صغير ماء صغير بارد"><div class="txt"><div class="name">ماء صغير</div><div class="desc">ماء صغير بارد</div></div><div class="price"><span class="num">8.75</span><span class="cur">ج.م</span></div><button class="add" data-id="k2" data-name="ماء صغير" data-price="8.75" aria-label="ضيف ماء صغير للسلة">+</button></li><li class="item" data-k="بيج كولا صغير بيج كولا صغير بارد"><div class="txt"><div class="name">بيج كولا صغير</div><div class="desc">بيج كولا صغير بارد</div></div><div class="price"><span class="num">12.5</span><span class="cur">ج.م</span></div><button class="add" data-id="k3" data-name="بيج كولا صغير" data-price="12.5" aria-label="ضيف بيج كولا صغير للسلة">+</button></li><li class="item" data-k="بيبسي كانز بيبسي كانز بارد"><div class="txt"><div class="name">بيبسي كانز</div><div class="desc">بيبسي كانز بارد</div></div><div class="price"><span class="num">21.25</span><span class="cur">ج.م</span></div><button class="add" data-id="k4" data-name="بيبسي كانز" data-price="21.25" aria-label="ضيف بيبسي كانز للسلة">+</button></li><li class="item" data-k="في كولا صودا"><div class="txt"><div class="name">في كولا</div><div class="desc">صودا</div></div><div class="price"><span class="num">25</span><span class="cur">ج.م</span></div><button class="add" data-id="k5" data-name="في كولا" data-price="25" aria-label="ضيف في كولا للسلة">+</button></li></ul></section>
+    <div class="empty" id="empty">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>الأصناف والأسعار:</b> منيو ختعم فرع شارع سعيد المنشور على طلبات، رصد ٢٢ ديسمبر ٢٠٢٦.
+    أسعار طلبات ممكن تختلف عن أسعار الفرع نفسه. والأصناف المكتوب جانبها «عند الفرع» مش متسعّرة على المنيو المنشور.
+    <div class="rule"></div>
+    <b>الصور:</b> ٥ صور حقيقية من صور المطعم على خرائط جوجل (واجهة المحل، الفول، الطعمية، المهروسة، الأطباق)،
+    و٥ صور توضيحية متولّدة بتوصيف الأصناف (الفارم، البيض، الجبنة، الرول، الحلو) ومكتوب عليها «صورة توضيحية».
+    <div class="rule"></div>
+    <b>الطلب والدفع:</b> نسخة «ادفع الأول»: العميل بيطلب من على الطاولة، بيختار يدفع أونلاين أو كاش عند الاستلام،
+    بياخد رقم، ويقعد مكانه لحد ما رقمه ينادى على الشاشة. بعد كده بيظهر كود QR للطلب: الكاشير بيمسحه فيتطبع
+    الإيصال والطلب بيتسجل في أرشيف المشتري. كل كود بيشتغل مرة واحدة. مفيش أي دفع حقيقي ولا طلب بيوصل للمطعم.
+    <br>
+    الطلبات بتتسجل على المتصفح ده بس (مفيش سيرفر)، وشاشة الطاقم بتتزامن مع الصفحة دي على نفس الجهاز.
+    <br>
+    <a class="stafflink" href="archive.html">أرشيف طلباتي</a> ·
+    <a class="stafflink" href="staff.html">شاشة الطاقم</a> ·
+    <a class="stafflink" href="scan.html">الكاشير (مسح وطباعة)</a>
+    <div class="rule"></div>
+    <b>تنبيه:</b> الصفحة دي نموذج تجريبي لعرض المنيو الرقمي، وليست الموقع الرسمي للمطعم ولا منشورة منه.
+  </div>
+</footer>
+
+
+<div class="waitwrap" id="waitwrap" aria-live="polite">
+  <div class="wait-in" id="waitIn"></div>
+</div>
+
+<button class="mychip" id="mychip" type="button"></button>
+
+<div class="cartbar" id="cartbar">
+  <div class="sum"><b id="cbCount">0</b> أصناف · <b id="cbTotal">0</b> ج.م</div>
+  <button id="cbOpen">اعرض السلة</button>
+</div>
+
+<button class="totop" id="totop" aria-label="أعلى الصفحة" title="أعلى الصفحة">↑</button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="panel">
+    <div class="head">
+      <h3 id="sheetTitle">السلة</h3>
+      <button class="close" id="closeSheet" aria-label="اقفل">✕</button>
+    </div>
+    <div class="body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="qr.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ===== تخزين الطلبات (على المتصفح ده بس — مفيش سيرفر) ===== */
+  var KEY = 'khat3am_orders_v2', SEQ = 'khat3am_seq_v2', MINE = 'khat3am_mine_v2', BUYER = 'khat3am_buyer_v3';
+  var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('khat3am_pay') : null;
+
+  function readAll(){
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function writeAll(a){
+    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){}
+    if(bc) { try { bc.postMessage('sync'); } catch(e){} }
+  }
+  function nextNo(){
+    var n = parseInt(localStorage.getItem(SEQ) || '40', 10);
+    if(isNaN(n)) n = 40;
+    n = n + 1;
+    try { localStorage.setItem(SEQ, String(n)); } catch(e){}
+    return n;
+  }
+  function mineNo(){
+    var n = parseInt(localStorage.getItem(MINE) || '0', 10);
+    return isNaN(n) ? 0 : n;
+  }
+  function setMine(n){ try { localStorage.setItem(MINE, String(n || 0)); } catch(e){} }
+  function findOrder(no){
+    var all = readAll();
+    for(var i = 0; i < all.length; i++){ if(all[i].no === no) return all[i]; }
+    return null;
+  }
+  function buyerId(){
+    try {
+      var b = localStorage.getItem(BUYER);
+      if(b) return b;
+      var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = 'B', i;
+      for(i = 0; i < 4; i++) s += abc.charAt(Math.floor(Math.random() * abc.length));
+      localStorage.setItem(BUYER, s);
+      return s;
+    } catch(e){ return 'B0000'; }
+  }
+  function newToken(){
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i;
+    for(i = 0; i < 10; i++) s += abc.charAt(Math.floor(Math.random() * abc.length));
+    return s;
+  }
+  function money2(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''); }
+  function orderSig(o){
+    var s = String(o.no) + '|' + (o.buyer || '') + '|' + money2(o.total || 0), h = 5381, i;
+    for(i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36).slice(-4);
+  }
+  function scanUrl(o){
+    var base = location.href.replace(/[^\/]*$/, '');
+    return base + 'scan.html?o=' + o.no + '&b=' + encodeURIComponent(o.buyer || '') +
+      '&k=' + encodeURIComponent(o.token || '') +
+      '&t=' + ((o.paidAt || o.ts || Date.now())).toString(36) + '&s=' + orderSig(o);
+  }
+
+  var cart = {};
+  var step = 'cart';
+  var table = '';
+  var payMethod = 'wallet';
+  var waitState = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var sheet = $('sheet'), body = $('sheetBody'), title = $('sheetTitle');
+  var badge = $('badge'), cartBtn = $('cartBtn'), cartbar = $('cartbar');
+
+  function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''); }
+  function items(){ return Object.keys(cart).map(function(k){ return cart[k]; }); }
+  function count(){ return items().reduce(function(a,i){ return a + i.qty; }, 0); }
+  function total(){ return items().reduce(function(a,i){ return a + i.qty * i.price; }, 0); }
+
+  function syncBar(){
+    var c = count(), t = total();
+    cartbar.classList.toggle('on', c > 0);
+    cartBtn.classList.toggle('has', c > 0);
+    badge.textContent = c;
+    $('cbCount').textContent = c;
+    $('cbTotal').textContent = money(t);
+    document.body.classList.toggle('cart', c > 0);
+    paintChip();
+  }
+
+  function add(id, name, price){
+    if(!cart[id]) cart[id] = {id:id, name:name, price:price, qty:0};
+    cart[id].qty++;
+    syncBar();
+  }
+  function bump(id, d){
+    if(!cart[id]) return;
+    cart[id].qty += d;
+    if(cart[id].qty <= 0) delete cart[id];
+    syncBar(); render();
+  }
+
+  /* ===== الشيت ===== */
+  function open(which){
+    step = which || 'cart';
+    render();
+    sheet.classList.add('on');
+    document.body.classList.add('lock');
+  }
+  function close(){
+    sheet.classList.remove('on');
+    document.body.classList.remove('lock');
+  }
+  function render(){
+    if(step === 'cart') return renderCart();
+    if(step === 'checkout') return renderCheckout();
+    if(step === 'pay') return renderPay();
+  }
+
+  function renderCart(){
+    title.textContent = 'السلة';
+    var list = items();
+    if(!list.length){
+      body.innerHTML = '<p style="text-align:center;color:#8a8377;padding:26px 0 10px">السلة فاضية. دوس «+» على أي صنف.</p>' +
+        '<button class="btn ghost" id="browse">رجّع للمنيو</button>';
+      $('browse').onclick = close;
+      return;
+    }
+    var rows = list.map(function(i){
+      return '<li class="line"><div class="ln">' + esc(i.name) + '</div>' +
+        '<div class="lp">' + money(i.qty*i.price) + ' ج.م</div>' +
+        '<div class="qty"><button data-minus="' + i.id + '" aria-label="قلل">−</button>' +
+        '<span>' + i.qty + '</span>' +
+        '<button data-plus="' + i.id + '" aria-label="زود">+</button></div></li>';
+    }).join('');
+    body.innerHTML =
+      '<ul class="lines">' + rows + '</ul>' +
+      '<div class="total"><span>الإجمالي</span><span>' + money(total()) + ' ج.م</span></div>' +
+      '<div class="note">ده طلب تجريبي: مفيش أي دفع حقيقي ومفيش حاجة بتتبعت للمطعم.</div>' +
+      '<button class="btn" id="toCheckout">ادفع وخلّص الطلب</button>' +
+      '<button class="btn ghost" id="browse">زوّد أصناف تانية</button>';
+    $('toCheckout').onclick = function(){ open('checkout'); };
+    $('browse').onclick = close;
+    body.querySelectorAll('[data-plus]').forEach(function(b){
+      b.onclick = function(){ bump(b.getAttribute('data-plus'), 1); };
+    });
+    body.querySelectorAll('[data-minus]').forEach(function(b){
+      b.onclick = function(){ bump(b.getAttribute('data-minus'), -1); };
+    });
+  }
+
+  function renderCheckout(){
+    title.textContent = 'رقم الطاولة';
+    var chips = '';
+    for(var i = 1; i <= 10; i++){
+      chips += '<button type="button" data-t="' + i + '"' + (table === String(i) ? ' class="on"' : '') + '>' + i + '</button>';
+    }
+    body.innerHTML =
+      '<p style="margin:2px 0 10px;font-size:14px;color:#4f4a40;line-height:1.6">انت قاعد على طاولة رقم كام؟ هنادي على الرقم بس، مش على الاسم.</p>' +
+      '<div class="tblchips" id="tblchips">' + chips + '</div>' +
+      '<div class="field2"><label for="fTable">أو اكتب رقم الطاولة</label>' +
+        '<input id="fTable" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 4" value="' + esc(table) + '">' +
+        '<div class="err" id="eTable">اكتب رقم الطاولة الأول</div></div>' +
+      '<div class="total"><span>الإجمالي</span><span>' + money(total()) + ' ج.م</span></div>' +
+      '<button class="btn" id="toPay">ادفع ' + money(total()) + ' ج.م</button>' +
+      '<button class="btn ghost" id="backCart">رجّع للسلة</button>';
+    $('tblchips').querySelectorAll('[data-t]').forEach(function(b){
+      b.onclick = function(){
+        table = b.getAttribute('data-t');
+        $('fTable').value = table;
+        $('tblchips').querySelectorAll('[data-t]').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+      };
+    });
+    $('fTable').addEventListener('input', function(){
+      table = this.value.replace(/\D/g, '').slice(0, 3);
+      this.value = table;
+    });
+    $('toPay').onclick = function(){
+      var t = ($('fTable').value || '').replace(/\D/g, '');
+      if(!t){ $('eTable').classList.add('on'); $('fTable').focus(); return; }
+      table = t;
+      open('pay');
+    };
+    $('backCart').onclick = function(){ open('cart'); };
+  }
+
+  function renderPay(){
+    title.textContent = 'طريقة الدفع';
+    var ICON = {
+      wallet: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="14.2" r="1.1" fill="currentColor" stroke="none"/></svg>',
+      card: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M6 14.6h4.5"/></svg>',
+      cash: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9.4 12 4l9 5.4"/><path d="M4.6 9.4v8M9.6 9.4v8M14.4 9.4v8M19.4 9.4v8"/><path d="M2.6 17.6h18.8"/></svg>'
+    };
+    var opts = [
+      ['wallet', ICON.wallet, 'محفظة موبايل', 'فودافون كاش / إنستاباي — دفع أونلاين (تجريبي)'],
+      ['card', ICON.card, 'كارت بنكي', 'فيزا / ماستركارد — دفع أونلاين (تجريبي)'],
+      ['cash', ICON.cash, 'كاش عند الاستلام', 'بتدفع للكاشير وقت ما رقمك ينادى — من غير زحمة عند الطلب']
+    ];
+    var isCash = payMethod === 'cash';
+    body.innerHTML =
+      '<div class="amount">' + money(total()) + ' <small>ج.م</small></div>' +
+      '<div style="font-size:12.5px;color:#8a8377;text-align:center;margin:-6px 0 14px">طاولة ' + esc(table) + '</div>' +
+      opts.map(function(o){
+        return '<button type="button" class="payopt' + (payMethod === o[0] ? ' on' : '') + '" data-m="' + o[0] + '">' +
+          '<span class="ic">' + o[1] + '</span><span><b>' + o[2] + '</b><span>' + o[3] + '</span></span><span class="rd"></span></button>';
+      }).join('') +
+      (isCash
+        ? '<div class="note">كاش: طلبك بيتسجل دلوقتي من غير دفع، بتاخد رقم وتقعد مكانك. وقت ما رقمك ينادى، بتدفع للكاشير وهو بيطبع الإيصال.</div>'
+        : '<div class="note">شاشة دفع تجريبية بالكامل: مفيش فلوس هتتحرك، ومفيش أي بيانات كارت بتتطلب أو بتتخزن.</div>') +
+      '<button class="btn" id="doPay">' + (isCash ? 'أكد الطلب — هتدفع كاش عند الاستلام' : 'ادفع ' + money(total()) + ' ج.م دلوقتي') + '</button>' +
+      '<button class="btn ghost" id="backCo">رجّع</button>';
+    body.querySelectorAll('[data-m]').forEach(function(b){
+      b.onclick = function(){ payMethod = b.getAttribute('data-m'); renderPay(); };
+    });
+    $('doPay').onclick = function(){
+      if(payMethod === 'cash'){ placeOrder(); return; }
+      body.innerHTML = '<div class="spin"></div><p style="text-align:center;color:#4f4a40;font-size:13px">بيتم الدفع التجريبي…</p>';
+      setTimeout(placeOrder, 1100);
+    };
+    $('backCo').onclick = function(){ open('checkout'); };
+  }
+
+  /* ===== إنشاء الطلب ===== */
+  function placeOrder(){
+    var no = nextNo();
+    var o = {
+      no: no,
+      table: table,
+      buyer: buyerId(),
+      items: items().map(function(i){ return {name:i.name, qty:i.qty, price:i.price}; }),
+      total: Math.round(total() * 100) / 100,
+      method: payMethod,
+      paid: payMethod !== 'cash',
+      paidAt: payMethod !== 'cash' ? Date.now() : null,
+      token: newToken(),
+      status: 'preparing',
+      ts: Date.now()
+    };
+    var all = readAll();
+    all.push(o);
+    writeAll(all);
+    setMine(no);
+
+    cart = {}; table = ''; payMethod = 'wallet';
+    syncBar(); close();
+    openWait();
+  }
+
+  /* ===== شاشة الانتظار ===== */
+  function statusOf(o){
+    if(!o) return 'gone';
+    return o.status || 'preparing';
+  }
+
+  function openWait(){
+    waitState = null;
+    renderWait(true);
+    $('waitwrap').classList.add('on');
+    document.body.classList.add('lock');
+    window.scrollTo(0, 0);
+  }
+  function closeWait(){
+    $('waitwrap').classList.remove('on');
+    document.body.classList.remove('lock');
+  }
+
+  function beep(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = new AC();
+      var t = ctx.currentTime;
+      [0, 0.18].forEach(function(off){
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, t + off);
+        g.gain.exponentialRampToValueAtTime(0.18, t + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.16);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t + off); osc.stop(t + off + 0.18);
+      });
+    } catch(e){}
+  }
+
+  function qrBlock(o, st){
+    if(st === 'gone') return '';
+    if(st === 'done'){
+      return '<div class="qrwrap"><p class="qrnote"><b>اتسلّم ✓</b> الكود اتستخدم واتقفل بعد ما الإيصال اتطبع، ' +
+        'والطلب اتسجل في أرشيفك.</p><div class="qrid">كود العميل: ' + esc(o.buyer || '—') + '</div></div>';
+    }
+    var svg = '';
+    try { svg = window.KQR.svg(scanUrl(o), {ecl:'M', quiet:2}); } catch(e){ svg = ''; }
+    if(!svg) return '';
+    var hot = (st === 'ready');
+    var note = hot
+      ? '<b>رقمك جاهز:</b> روح للكاشير واعرض الكود ده — ' +
+        (o.paid ? 'هيمسحه ويطبع الإيصال على طول.' : 'هياخد ' + money(o.total) + ' ج.م كاش ويطبع الإيصال.')
+      : (o.paid
+          ? 'ده كود الاستلام. لما رقمك ينادى، اعرضه للكاشير وهو يمسحه ويطبع الإيصال.'
+          : 'كود الاستلام — الدفع كاش عند الاستلام. لما رقمك ينادى اعرضه للكاشير، هياخد ' +
+            money(o.total) + ' ج.م ويطبع الإيصال.');
+    return '<div class="qrwrap' + (hot ? ' hot' : '') + '">' +
+      '<div class="qrbox">' + svg + '</div>' +
+      '<p class="qrnote">' + note + '</p>' +
+      '<div class="qrid">كود العميل: ' + esc(o.buyer || '—') + '</div>' +
+    '</div>';
+  }
+
+  function renderWait(first){
+    var no = mineNo();
+    var o = no ? findOrder(no) : null;
+    var st = statusOf(o);
+    var prev = waitState;
+    waitState = st;
+    if(!first && prev && prev !== st && st === 'ready'){
+      beep();
+      if(navigator.vibrate) { try { navigator.vibrate([120, 80, 120]); } catch(e){} }
+    }
+
+    var wrap = $('waitIn');
+    if(!no || st === 'gone' && !o){
+      wrap.innerHTML =
+        '<div class="wait-top"><span class="wait-k">طلبك</span>' +
+        '<button class="bk" id="wBack">رجّع للمنيو</button></div>' +
+        '<p style="color:#8a8377;font-size:15px;padding:30px 0">مفيش طلب شغال على الجهاز ده.</p>';
+      $('wBack').onclick = closeWait;
+      return;
+    }
+
+    var pill, msg;
+    if(st === 'preparing'){
+      pill = '<span class="pill w"><span class="dot"></span>قيد التحضير</span>';
+      msg = 'استنى مكانك على طاولة <b>' + esc(o.table) + '</b>. لما طلبك يخلص هنادي على رقمك على شاشة المطعم.';
+    } else if(st === 'ready'){
+      pill = '<span class="pill r"><span class="dot"></span>رقمك جاهز</span>';
+      msg = '<b>طلبك جاهز.</b> تعالى استلمه من الكاشير وقول رقمك ' + o.no + '.';
+    } else {
+      pill = '<span class="pill d">اتسلّم</span>';
+      msg = 'طلبك اتسلّم. بالهنا والشفا.';
+    }
+
+    var steps = [
+      [o.paid ? 'دفعت' : 'طلبك اتسجل', true],
+      ['بيتحضر', st === 'preparing' || st === 'ready' || st === 'done'],
+      ['جاهز', st === 'ready' || st === 'done'],
+      ['استلمت', st === 'done']
+    ].map(function(s){ return '<li class="' + (s[1] ? 'done' : '') + '">' + s[0] + '</li>'; }).join('');
+
+    var list = (o.items || []).map(function(i){
+      return '<li><span>' + esc(i.name) + ' × ' + i.qty + '</span><span>' + money(i.qty * i.price) + ' ج.م</span></li>';
+    }).join('');
+
+    wrap.innerHTML =
+      '<div class="wait-top"><span class="wait-k">طلبك · طاولة ' + esc(o.table) + '</span>' +
+        '<button class="bk" id="wBack">المنيو</button></div>' +
+      '<div class="wait-k" style="letter-spacing:.2em">رقمك</div>' +
+      '<div class="wait-no">' + o.no + '</div>' +
+      '<div class="wait-tbl">' + money(o.total) + ' ج.م · ' +
+        (o.paid ? 'مدفوع (تجريبي)' : 'كاش عند الاستلام') + '</div>' +
+      '<div>' + pill + '</div>' +
+      '<p class="wait-msg">' + msg + '</p>' +
+      '<ul class="steps">' + steps + '</ul>' +
+      qrBlock(o, st) +
+      '<div class="recap"><h5>ملخص الطلب</h5><ul>' + list +
+        '<li class="tt"><span>الإجمالي</span><span>' + money(o.total) + ' ج.م</span></li></ul></div>' +
+      '<div class="demoline">نسخة تجريبية: مفيش فلوس اتحركت ومفيش طلب حقيقي وصل للمطعم. الطلبات بتتسجل على المتصفح ده بس.</div>' +
+      '<div><a class="stafflink" href="archive.html">أرشيف طلباتي</a></div>' +
+      '<div><a class="stafflink" href="staff.html">شاشة الطاقم</a></div>' +
+      '<div style="margin-top:16px"><button class="btn ghost" id="wNew">اطلب حاجة تانية</button></div>';
+
+    $('wBack').onclick = closeWait;
+    var wNew = $('wNew');
+    if(wNew) wNew.onclick = function(){ setMine(0); closeWait(); syncBar(); };
+  }
+
+  function paintChip(){
+    var chip = $('mychip');
+    var no = mineNo();
+    var o = no ? findOrder(no) : null;
+    if(!no || !o || o.status === 'done'){
+      chip.classList.remove('on');
+      document.body.classList.remove('hasmine');
+      return;
+    }
+    chip.classList.add('on');
+    document.body.classList.add('hasmine');
+    var st = o.status === 'ready' ? 'جاهز — تعالى استلم' : 'قيد التحضير';
+    chip.innerHTML = 'طلبك رقم ' + o.no + ' · ' + st + '<small>دوس تعرض الحالة</small>';
+  }
+
+  /* ===== تحديث من شاشة الطاقم ===== */
+  function refresh(){
+    paintChip();
+    if($('waitwrap').classList.contains('on')) renderWait(false);
+  }
+  if(bc) bc.onmessage = refresh;
+  window.addEventListener('storage', function(e){
+    if(e.key === KEY || e.key === SEQ || e.key === MINE) refresh();
+  });
+  setInterval(refresh, 3000);
+
+  /* ===== أدوات ===== */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  /* ===== أحداث المنيو ===== */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('.add') : null;
+    if(a){
+      add(a.getAttribute('data-id'), a.getAttribute('data-name'), parseFloat(a.getAttribute('data-price')));
+      return;
+    }
+  });
+  cartBtn.onclick = function(){ open('cart'); };
+  $('cbOpen').onclick = function(){ open('cart'); };
+  $('closeSheet').onclick = close;
+  sheet.addEventListener('click', function(e){ if(e.target === sheet) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  $('mychip').onclick = openWait;
+
+  /* ===== بحث وأقسام ===== */
+  var q = $('q'), empty = $('empty'),
+      allItems = [].slice.call(document.querySelectorAll('.item')),
+      secs = [].slice.call(document.querySelectorAll('.sec')),
+      chips = [].slice.call(document.querySelectorAll('.chip'));
+  function norm(s){ return (s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); }
+  allItems.forEach(function(el){ el._k = norm(el.dataset.k); });
+  q.addEventListener('input', function(){
+    var v = norm(q.value.trim()), shown = 0;
+    allItems.forEach(function(el){ el.style.display = (!v || el._k.indexOf(v) > -1) ? '' : 'none'; });
+    secs.forEach(function(s){
+      var n = s.querySelectorAll('.item:not([style*="display: none"])').length;
+      s.style.display = n ? '' : 'none'; shown += n;
+    });
+    empty.classList.toggle('on', !shown);
+  });
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          chips.forEach(function(x){ x.classList.toggle('on', x.dataset.sec === e.target.id); });
+        }
+      });
+    }, {rootMargin:'-110px 0px -70% 0px'});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ===== زر أعلى ===== */
+  var top = $('totop');
+  window.addEventListener('scroll', function(){ top.classList.toggle('on', window.scrollY > 700); }, {passive:true});
+  top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  syncBar();
+})();
+
+</script>
+</body>
+</html>
