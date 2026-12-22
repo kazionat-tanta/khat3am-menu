@@ -1,0 +1,26 @@
+{
+  "id": "khat3am-staff-kiosk",
+  "name": "ختعم — شاشة الطاقم",
+  "short_name": "ختعم طاقم",
+  "description": "شاشة طاقم مطعم ختعم: الطلبات قيد التحضير والجاهزة، ومسح كود الطلب وطباعة الإيصال. نسخة تجريبية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./staff.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "background_color": "#f7f4ec",
+  "theme_color": "#1a4f48",
+  "categories": ["business", "food", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "شاشة الكاشير (مسح الكود)", "short_name": "الكاشير", "url": "./scan.html" },
+    { "name": "أرشيف المشتريين", "short_name": "الأرشيف", "url": "./archive.html?all=1" }
+  ]
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a4f48">
+<title>ختعم · إيصال للطباعة · تجريبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#14120e; --ink2:#4f4a40; --muted:#8a8377; --line:#e8e1d4;
+  --paper:#efece4; --card:#fff; --teal:#22645b; --teal2:#1a4f48; --green:#1d6b3f; --amber:#8a5209;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Cairo","SF Arabic","Geeza Pro",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased
+}
+.topbar{
+  background:var(--teal2);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap
+}
+.topbar .b{font-size:19px;font-weight:900;line-height:1}
+.topbar .s{font-size:11px;opacity:.85;font-weight:700}
+.topbar .sp{flex:1}
+.tbtn{
+  font:inherit;font-weight:800;font-size:14px;border-radius:11px;padding:11px 15px;cursor:pointer;min-height:48px;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px
+}
+.tbtn.solid{background:#f7f3ea;color:var(--teal2);border-color:#f7f3ea;font-size:15px}
+.tbtn:active{transform:scale(.98)}
+.wrap{padding:16px;display:flex;gap:18px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.receipt{
+  width:302px;background:#fff;border:1px dashed #cfc7b6;border-radius:8px;padding:14px 14px 16px;
+  color:var(--ink);font-size:12.5px;line-height:1.6;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.06)
+}
+.r-brand{text-align:center;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.r-sub{text-align:center;font-size:11px;color:#5a5449;margin-top:2px}
+.r-demo{
+  margin:8px 0 10px;text-align:center;font-size:10.5px;font-weight:800;color:#a12c1c;
+  border:1px dashed #e3b9ac;border-radius:6px;padding:3px 6px;background:#fdf3ef
+}
+.r-line{border:0;border-top:1px dashed #c9c1b1;margin:9px 0}
+.r-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:2px 0}
+.r-row b{font-weight:800}
+.r-items{width:100%;border-collapse:collapse;font-size:12px}
+.r-items td{padding:3px 0;vertical-align:top}
+.r-items td:last-child{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-total{display:flex;justify-content:space-between;font-size:15px;font-weight:900;margin-top:2px}
+.r-paid{
+  margin-top:8px;text-align:center;font-weight:900;font-size:12.5px;color:var(--green);
+  border:1px solid #bfe3cd;background:#eaf6ee;border-radius:6px;padding:5px
+}
+.r-paid.cash{color:var(--amber);border-color:#f0d9b6;background:#fdf6e9}
+.r-code{
+  margin-top:8px;text-align:center;font-size:11.5px;font-weight:900;color:var(--teal2);
+  border:1px dashed #b9d3cc;border-radius:6px;padding:4px
+}
+.r-foot{text-align:center;font-size:10.5px;color:#5a5449;line-height:1.6;margin-top:6px}
+.side{max-width:340px;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.side h3{margin:0 0 8px;font-size:14px;font-weight:900;color:var(--ink)}
+.side ol{margin:6px 0 10px;padding-inline-start:18px}
+.side li{margin:3px 0}
+.side .k{font-weight:800;color:var(--ink)}
+.side .note{font-size:11.5px;color:var(--muted)}
+.side .sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
+textarea{
+  width:100%;height:150px;font:inherit;font-size:11.5px;line-height:1.6;padding:9px;border:1px solid var(--line);
+  border-radius:10px;resize:vertical;background:#fbfaf6;color:var(--ink2);direction:rtl;white-space:pre;overflow:auto
+}
+.sbtn{
+  font:inherit;font-weight:800;font-size:13.5px;border-radius:10px;padding:10px 13px;cursor:pointer;width:100%;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);min-height:46px;margin-top:8px
+}
+.sbtn:active{transform:scale(.99)}
+#msg{font-size:12.5px;font-weight:800;color:var(--teal);min-height:18px;margin-top:8px}
+#missing{display:none;text-align:center;padding:30px;font-weight:800;color:#a12c1c}
+
+@media print{
+  @page{size:80mm auto;margin:3mm}
+  body{background:#fff}
+  .topbar,.side,#missing{display:none !important}
+  .wrap{padding:0;display:block}
+  .receipt{width:auto;border:0;border-radius:0;padding:0;font-size:11.5px;box-shadow:none}
+  .r-brand{font-size:21px}
+  .r-demo{color:#111;border-color:#999;background:#fff}
+  .r-paid{border-color:#999;background:#fff;color:#111}
+  .r-code{border-color:#999;color:#111}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="b">ختعم</div>
+    <div class="s">إيصال للطباعة · 80mm</div>
+  </div>
+  <div class="sp"></div>
+  <button class="tbtn solid" id="printBtn" type="button">🖨 اطبع</button>
+  <a class="tbtn" href="staff.html">رجوع للطاقم</a>
+</div>
+
+<div class="wrap">
+  <div class="receipt" id="receipt"></div>
+
+  <div class="side">
+    <h3>الطباعة على طابعة 80mm من التابلت</h3>
+    <ol>
+      <li>دوس <span class="k">«اطبع»</span> فوق.</li>
+      <li>نافذة طباعة أندرويد بتفتح — اختار الطابعة:
+        <span class="k">RawBT</span> لو الطابعة بلوتوث، أو طابعة الشبكة/Wi-Fi.</li>
+      <li>الورق: <span class="k">80mm</span> · الهامش: افتراضي · الاتجاه: طولي.</li>
+      <li>دوس طباعة.</li>
+    </ol>
+    <p class="note">
+      RawBT لازم يكون متثبت من جوجل بلاي والطابعة متوصلة بيه قبل كده، وبعدها بيظهر كطابعة جوه نافذة
+      طباعة أندرويد. لو مش ظاهر، استخدم النص تحت والصقه في RawBT.
+    </p>
+    <hr class="sep">
+    <h3>نص الإيصال (للنسخ)</h3>
+    <textarea id="rawText" readonly></textarea>
+    <button class="sbtn" id="copyBtn" type="button">انسخ نص الإيصال</button>
+    <div id="msg"></div>
+    <hr class="sep">
+    <p class="note">
+      إيصال تجريبي — مفيش دفع حقيقي. الطباعة من المتصفح بتمر على نافذة الطباعة دايمًا (مفيش طباعة
+      صامتة من الويب).
+    </p>
+  </div>
+</div>
+
+<div id="missing">الطلب مش موجود على الجهاز ده.</div>
+
+<script src="staff-gate.js"></script>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'khat3am_orders_v2';
+  var $ = function(id){ return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+
+  function readAll(){
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function fmt(ts){
+    if(!ts) return '—';
+    var d = new Date(ts);
+    return ('0'+d.getDate()).slice(-2) + '/' + ('0'+(d.getMonth()+1)).slice(-2) + ' ' +
+           ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+  function isCash(o){ return (o.method === 'cash' || o.paid === false); }
+  function methodLabel(o){
+    if(isCash(o)) return o.paid === true ? 'دفع عند الكاشير · اتحصّل' : 'دفع عند الكاشير · غير مدفوع';
+    return 'دفع أونلاين · مدفوع';
+  }
+  function purposeLabel(o){ return isCash(o) ? 'للدفع عند الكاشير' : 'للاستلام'; }
+
+  function findOrder(){
+    var all = readAll();
+    var no = q.get('o'), tk = q.get('t');
+    if(no){
+      var n = parseInt(no, 10);
+      for(var i = 0; i < all.length; i++) if(all[i].no === n) return all[i];
+    }
+    if(tk){
+      for(var j = 0; j < all.length; j++) if(all[j].token === tk) return all[j];
+    }
+    return null;
+  }
+
+  function receiptHtml(o){
+    var rows = (o.items || []).map(function(i){
+      return '<tr><td>' + esc(i.name) + ' × ' + i.qty + '</td><td>' + money(i.qty * i.price) + '</td></tr>';
+    }).join('');
+    var cash = isCash(o);
+    return '' +
+      '<div class="r-brand">ختعم</div>' +
+      '<div class="r-sub">فول و طعمية · فرع شارع سعيد · طنطا</div>' +
+      '<div class="r-demo">إيصال تجريبي — مفيش دفع حقيقي</div>' +
+      '<div class="r-row"><span>رقم الطلب</span><b>#' + o.no + '</b></div>' +
+      '<div class="r-row"><span>الطاولة</span><b>' + esc(o.table || '-') + '</b></div>' +
+      '<div class="r-row"><span>كود العميل</span><b>' + esc(o.buyer || '—') + '</b></div>' +
+      '<div class="r-row"><span>وقت الطلب</span><b>' + fmt(o.paidAt || o.ts) + '</b></div>' +
+      '<hr class="r-line">' +
+      (rows ? '<table class="r-items">' + rows + '</table>' : '<div style="text-align:center;font-size:11.5px;color:#5a5449">تفاصيل الأصناف على جهاز الطلب</div>') +
+      '<hr class="r-line">' +
+      '<div class="r-total"><span>الإجمالي</span><span>' + money(o.total || 0) + ' ج.م</span></div>' +
+      '<div class="r-paid' + (cash ? ' cash' : '') + '">' + methodLabel(o) + '</div>' +
+      '<div class="r-code">الكود: ' + purposeLabel(o) + '</div>' +
+      '<div class="r-foot">شكراً لطلبك من ختعم<br>إيصال من تطبيق العرض التجريبي</div>';
+  }
+
+  function rawText(o){
+    var W = 42, out = [];
+    function line(ch){ return new Array(W + 1).join(ch); }
+    function center(t){
+      var pad = Math.max(0, Math.floor((W - t.length) / 2));
+      return new Array(pad + 1).join(' ') + t;
+    }
+    function row(a, b){
+      var space = W - a.length - b.length;
+      return a + new Array(Math.max(1, space + 1)).join(' ') + b;
+    }
+    out.push(center('ختعم'));
+    out.push(center('فول و طعمية - طنطا'));
+    out.push(center('*** ايصال تجريبي ***'));
+    out.push(line('-'));
+    out.push(row('رقم الطلب', '#' + o.no));
+    out.push(row('الطاولة', String(o.table || '-')));
+    out.push(row('كود العميل', String(o.buyer || '-')));
+    out.push(row('الوقت', fmt(o.paidAt || o.ts)));
+    out.push(line('-'));
+    (o.items || []).forEach(function(i){
+      out.push(row(i.name + ' x' + i.qty, money(i.qty * i.price)));
+    });
+    out.push(line('-'));
+    out.push(row('الاجمالي', money(o.total || 0) + ' ج.م'));
+    out.push(row('الدفع', methodLabel(o)));
+    out.push(row('الكود', purposeLabel(o)));
+    out.push(line('-'));
+    out.push(center('شكرا لطلبك'));
+    return out.join('\n');
+  }
+
+  window.KGATE.require(function(){
+    var o = findOrder();
+    if(!o){
+      $('missing').style.display = 'block';
+      $('receipt').style.display = 'none';
+      return;
+    }
+    document.title = 'إيصال #' + o.no + ' · ختعم';
+    $('receipt').innerHTML = receiptHtml(o);
+    $('rawText').value = rawText(o);
+    $('printBtn').onclick = function(){ window.print(); };
+    $('copyBtn').onclick = function(){
+      var t = $('rawText');
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){}
+      if(!ok && navigator.clipboard){ navigator.clipboard.writeText(t.value).then(function(){ $('msg').textContent = 'اتنسخ ✓'; }); return; }
+      $('msg').textContent = ok ? 'اتنسخ ✓ — الصقه في RawBT' : 'علّم النص وانسخه يدوي';
+    };
+    if(q.get('print') !== '0'){ setTimeout(function(){ window.print(); }, 450); }
+  });
+})();
+</script>
+</body>
+</html>
