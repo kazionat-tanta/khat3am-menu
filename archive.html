@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#22645b">
+<title>ختعم · أرشيف المشتري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#17150f; --ink2:#4f4a40; --muted:#8a8377; --line:#e8e1d4;
+  --paper:#f7f4ec; --card:#fff; --teal:#22645b; --teal2:#1a4f48;
+  --soft:#edf3f0; --accent:#d9663c; --green:#1d6b3f; --amber:#b06a12;
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Cairo","SF Arabic","Geeza Pro",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+header{background:var(--teal);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;line-height:1}
+.sub{font-size:12px;opacity:.88;font-weight:600}
+.demo{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 9px}
+.spacer{flex:1}
+.btn{
+  font:inherit;font-weight:800;font-size:12.5px;border-radius:10px;padding:8px 12px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;display:inline-block
+}
+.btn:hover{background:rgba(255,255,255,.2)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.tile .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.tile .v{font-size:22px;font-weight:900;color:var(--teal2);font-variant-numeric:tabular-nums;line-height:1.3}
+.tile .v small{font-size:12px;font-weight:700;color:var(--muted)}
+h2.sec{margin:18px 0 8px;font-size:14px;font-weight:800;color:var(--ink2)}
+.list{display:flex;flex-direction:column;gap:8px}
+.order{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap
+}
+.order .no{font-size:26px;font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;min-width:52px;line-height:1}
+.order .mid{flex:1;min-width:130px}
+.order .t{font-size:14px;font-weight:800}
+.order .d{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;border:1px solid;white-space:nowrap}
+.badge.p{color:var(--amber);background:#fdf3e6;border-color:#f2ddc0}
+.badge.r{color:var(--green);background:#e7f5ec;border-color:#bfe3cd}
+.badge.d{color:var(--teal2);background:var(--soft);border-color:#cfe0da}
+.order .link{font-size:12.5px;font-weight:800;color:var(--teal);text-decoration:underline;white-space:nowrap}
+.buyer{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.buyer-h{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#f3f7f5;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.buyer-h b{font-size:14px}
+.buyer-h .m{font-size:12px;color:var(--muted);font-weight:700}
+.buyer-b{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.mini{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 4px;border-bottom:1px dashed var(--line)}
+.mini:last-child{border-bottom:0}
+.mini .n{font-weight:900;color:var(--teal);min-width:38px;font-variant-numeric:tabular-nums}
+.mini .f{flex:1;color:var(--muted);font-size:12px}
+.mini a{font-size:12px;font-weight:800;color:var(--teal)}
+.note{
+  margin-top:16px;font-size:11.5px;color:var(--accent);background:#fdf0e9;border:1px solid #f4d9cb;
+  border-radius:11px;padding:9px 12px;line-height:1.7;font-weight:600
+}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8}
+.empty a{color:var(--teal);font-weight:800}
+@media (max-width:520px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles .tile:last-child{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">ختعم</div>
+    <div class="sub" id="pageSub">أرشيف المشتري</div>
+  </div>
+  <span class="demo">نسخة تجريبية</span>
+  <div class="spacer"></div>
+  <a class="btn" href="staff.html">شاشة الطاقم</a>
+  <a class="btn" href="scan.html">الكاشير</a>
+  <a class="btn" href="pay.html">المنيو</a>
+</header>
+
+<main>
+  <div class="tiles">
+    <div class="tile"><div class="k" id="k1">عدد الطلبات</div><div class="v" id="v1">0</div></div>
+    <div class="tile"><div class="k" id="k2">إجمالي المدفوع</div><div class="v" id="v2">0 <small>ج.م</small></div></div>
+    <div class="tile"><div class="k" id="k3">آخر طلب</div><div class="v" id="v3" style="font-size:15px">—</div></div>
+  </div>
+  <div id="body"></div>
+  <div class="note">
+    نسخة تجريبية: مفيش دفع حقيقي. الطلبات بتتسجل على المتصفح ده بس (مفيش سيرفر)،
+    فالأرشيف بيوريك طلبات الجهاز ده — لو مسحت بيانات المتصفح بيروح.
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'khat3am_orders_v2', BUYER = 'khat3am_buyer_v3';
+  var $ = function(id){ return document.getElementById(id); };
+  var all = new URLSearchParams(location.search).get('all') === '1';
+
+  function readAll(){
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function fmt(ts){
+    try {
+      var d = new Date(ts), p = function(n){ return ('0'+n).slice(-2); };
+      var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+      return days[d.getDay()] + ' ' + p(d.getDate()) + '/' + p(d.getMonth()+1) + ' — ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch(e){ return ''; }
+  }
+  function statusBadge(s){
+    if (s === 'done') return '<span class="badge d">اتسلّم</span>';
+    if (s === 'ready') return '<span class="badge r">جاهز</span>';
+    return '<span class="badge p">قيد التحضير</span>';
+  }
+  function payBadge(o){
+    if (o.method === 'cash' || o.paid === false){
+      return o.paidCashAt
+        ? '<span class="badge d">كاش · اتحصّل</span>'
+        : '<span class="badge p">كاش عند الاستلام</span>';
+    }
+    return '<span class="badge r">مدفوع أونلاين</span>';
+  }
+  function plural(n){
+    if (n === 1) return 'صنف واحد';
+    if (n === 2) return 'صنفين';
+    if (n >= 3 && n <= 10) return n + ' أصناف';
+    return n + ' صنف';
+  }
+  function orderRow(o){
+    var n = (o.items || []).reduce(function(a,i){ return a + i.qty; }, 0);
+    return '<div class="order">' +
+      '<div class="no">' + o.no + '</div>' +
+      '<div class="mid">' +
+        '<div class="t">' + money(o.total) + ' ج.م · طاولة ' + esc(o.table || '-') + ' · ' + plural(n) + '</div>' +
+        '<div class="d">' + fmt(o.paidAt || o.ts) + '</div>' +
+      '</div>' +
+      payBadge(o) +
+      statusBadge(o.status) +
+      '<a class="link" href="scan.html?o=' + o.no + '&print=0">الإيصال</a>' +
+    '</div>';
+  }
+
+  var orders = readAll().slice().sort(function(a,b){ return (b.paidAt || b.ts) - (a.paidAt || a.ts); });
+
+  if (all){
+    $('pageSub').textContent = 'أرشيف المشترين (كل الأجهزة على المتصفح ده)';
+    $('k1').textContent = 'عدد المشترين';
+    $('k2').textContent = 'إجمالي المبيعات';
+    $('k3').textContent = 'عدد الطلبات';
+
+    var groups = {}, total = 0;
+    orders.forEach(function(o){
+      var b = o.buyer || '—';
+      if (!groups[b]) groups[b] = { buyer: b, orders: [], sum: 0, last: 0 };
+      groups[b].orders.push(o);
+      groups[b].sum += o.total || 0;
+      groups[b].last = Math.max(groups[b].last, o.paidAt || o.ts || 0);
+      total += o.total || 0;
+    });
+    var keys = Object.keys(groups).sort(function(a,b){ return groups[b].last - groups[a].last; });
+
+    $('v1').textContent = keys.length;
+    $('v2').innerHTML = money(total) + ' <small>ج.م</small>';
+    $('v3').textContent = orders.length;
+
+    if (!orders.length){
+      $('body').innerHTML = '<div class="empty">مفيش طلبات لسه.<br>اطلب من <a href="pay.html">صفحة المنيو</a> وادفع، وبعدين امسح الكود من <a href="scan.html">صفحة الكاشير</a>.</div>';
+      return;
+    }
+    $('body').innerHTML = '<h2 class="sec">المشترين مرتبين بآخر زيارة</h2><div>' + keys.map(function(k){
+      var g = groups[k];
+      return '<div class="buyer">' +
+        '<div class="buyer-h"><b>' + esc(g.buyer) + '</b>' +
+          '<span class="m">' + g.orders.length + ' طلب · ' + money(g.sum) + ' ج.م · آخر زيارة ' + fmt(g.last) + '</span></div>' +
+        '<div class="buyer-b">' + g.orders.map(function(o){
+          return '<div class="mini">' +
+            '<span class="n">#' + o.no + '</span>' +
+            '<span class="f">' + fmt(o.paidAt || o.ts) + ' · طاولة ' + esc(o.table || '-') + ' · ' + money(o.total) + ' ج.م</span>' +
+            payBadge(o) + statusBadge(o.status) +
+            '<a href="scan.html?o=' + o.no + '&print=0">الإيصال</a>' +
+          '</div>';
+        }).join('') + '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+    return;
+  }
+
+  // buyer mode
+  var mine = '';
+  try { mine = localStorage.getItem(BUYER) || ''; } catch(e){}
+  var myOrders = orders.filter(function(o){ return mine && o.buyer === mine; });
+  var sum = myOrders.reduce(function(a,o){ return a + (o.total || 0); }, 0);
+
+  $('pageSub').textContent = 'أرشيف المشتري · ' + (mine || 'مفيش كود عميل');
+  $('v1').textContent = myOrders.length;
+  $('v2').innerHTML = money(sum) + ' <small>ج.م</small>';
+  $('v3').textContent = myOrders.length ? fmt(myOrders[0].paidAt || myOrders[0].ts) : '—';
+
+  if (!myOrders.length){
+    $('body').innerHTML = '<div class="empty">مفيش طلبات على الجهاز ده لسه.<br>' +
+      'اطلب من <a href="pay.html">صفحة المنيو</a>، وبعد الدفع هيظهر هنا رقم الطلب وإيصاله.<br>' +
+      '<span style="font-size:12px">لو بتعرض من جهاز الكاشير، افتح <a href="archive.html?all=1">أرشيف كل المشترين</a>.</span></div>';
+    return;
+  }
+  $('body').innerHTML = '<h2 class="sec">طلباتي (الأحدث الأول)</h2><div class="list">' +
+    myOrders.map(orderRow).join('') + '</div>';
+})();
+</script>
+</body>
+</html>

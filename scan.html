@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a4f48">
+<title>ختعم · الكاشير · مسح الكود وطباعة الإيصال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#17150f; --ink2:#4f4a40; --muted:#8a8377; --line:#e8e1d4;
+  --paper:#f7f4ec; --card:#fff; --teal:#22645b; --teal2:#1a4f48;
+  --soft:#edf3f0; --accent:#d9663c; --green:#1d6b3f; --amber:#b06a12; --red:#a12c1c;
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Cairo","SF Arabic","Geeza Pro",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+header{background:var(--teal2);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;line-height:1}
+.sub{font-size:12px;opacity:.85;font-weight:600}
+.demo{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 9px}
+.spacer{flex:1}
+.btn{
+  font:inherit;font-weight:800;font-size:12.5px;border-radius:10px;padding:8px 12px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;display:inline-block
+}
+.btn:hover{background:rgba(255,255,255,.2)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{margin:0 0 4px;font-size:16px;font-weight:800;color:var(--teal2)}
+.card p.hint{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.camwrap{position:relative;border-radius:14px;overflow:hidden;background:#0e1512;aspect-ratio:4/3;display:none;margin-bottom:12px}
+.camwrap.on{display:block}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.camwrap .frame{
+  position:absolute;inset:16%;border:2px solid rgba(255,255,255,.85);border-radius:14px;
+  box-shadow:0 0 0 999px rgba(0,0,0,.28)
+}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{
+  flex:1;min-width:130px;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:11px;background:#fff;color:var(--ink)
+}
+input[type=text]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,100,91,.12)}
+.btn2{
+  font:inherit;font-weight:800;font-size:14px;border-radius:11px;padding:11px 16px;cursor:pointer;
+  border:1px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none;display:inline-block
+}
+.btn2.ghost{background:#fff;color:var(--ink2);border-color:var(--line)}
+.msg{font-size:13px;font-weight:700;margin-top:10px;display:none;line-height:1.7}
+.msg.on{display:block}
+.msg.err{color:var(--red)}
+.msg.ok{color:var(--green)}
+.msg.warn{color:var(--amber)}
+
+/* شاشة الرفض / الاستخدام المتكرر */
+.used{border:1px solid #f0c9bf;background:#fdf4f1;border-radius:14px;padding:14px;margin-bottom:12px}
+.used h3{margin:0 0 4px;font-size:15px;font-weight:900;color:var(--red)}
+.used p{margin:0 0 10px;font-size:13px;color:var(--ink2);line-height:1.7}
+.used .when{font-weight:800;color:var(--ink)}
+
+/* ===== الإيصال ===== */
+#receiptCard{display:none}
+#receiptCard.on{display:block}
+.receipt{
+  width:302px;margin:0 auto;background:#fff;border:1px dashed #cfc7b6;border-radius:8px;
+  padding:14px 14px 16px;color:#14120e;font-size:12.5px;line-height:1.6;position:relative
+}
+.r-brand{text-align:center;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.r-sub{text-align:center;font-size:11px;color:#5a5449;margin-top:2px}
+.r-demo{
+  margin:8px 0 10px;text-align:center;font-size:10.5px;font-weight:800;color:#a12c1c;
+  border:1px dashed #e3b9ac;border-radius:6px;padding:3px 6px;background:#fdf3ef
+}
+.r-line{border:0;border-top:1px dashed #c9c1b1;margin:9px 0}
+.r-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:2px 0}
+.r-row b{font-weight:800}
+.r-items{width:100%;border-collapse:collapse;font-size:12px}
+.r-items td{padding:3px 0;vertical-align:top}
+.r-items td:last-child{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-total{display:flex;justify-content:space-between;font-size:15px;font-weight:900;margin-top:2px}
+.r-paid{
+  margin-top:8px;text-align:center;font-weight:900;font-size:12.5px;color:#1d6b3f;
+  border:1px solid #bfe3cd;background:#eaf6ee;border-radius:6px;padding:5px
+}
+.r-paid.cash{color:#8a5209;border-color:#f0d9b6;background:#fdf6e9}
+.r-qr{width:104px;margin:10px auto 6px}
+.r-qr svg{width:100%;height:auto;display:block}
+.r-foot{text-align:center;font-size:10.5px;color:#5a5449;line-height:1.6;margin-top:4px}
+.stamp{
+  margin-top:8px;text-align:center;font-size:11px;font-weight:800;color:#22645b;
+  border:1px dashed #b9d3cc;border-radius:6px;padding:4px
+}
+.dup{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:900;color:rgba(161,44,28,.22);transform:rotate(-24deg);pointer-events:none;
+  letter-spacing:.05em
+}
+@media print{
+  @page{size:80mm auto;margin:3mm}
+  body{background:#fff}
+  header,main > .card:not(#receiptCard),.noprint{display:none !important}
+  main{padding:0;margin:0;max-width:none;display:block}
+  #receiptCard{border:0;padding:0;border-radius:0}
+  .receipt{width:auto;border:0;border-radius:0;padding:0;font-size:11.5px}
+  .r-brand{font-size:21px}
+  .r-demo{color:#111;border-color:#999;background:#fff}
+  .r-paid{border-color:#999;background:#fff;color:#111}
+  .stamp{display:none}
+  .dup{color:rgba(161,44,28,.35)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">ختعم</div>
+    <div class="sub">الكاشير · مسح الكود وطباعة الإيصال</div>
+  </div>
+  <span class="demo">نسخة تجريبية</span>
+  <div class="spacer"></div>
+  <a class="btn" href="staff.html">شاشة الطاقم</a>
+  <a class="btn" href="archive.html?all=1">أرشيف المشترين</a>
+</header>
+
+<main>
+  <section class="card noprint" id="scanCard">
+    <h2>امسح كود الطلب</h2>
+    <p class="hint">كل كود بيشتغل مرة واحدة: أول مسح بيطبع الإيصال ويقفل الكود. لو حد صوّر الكود ومسحه تاني، الشاشة هترفض ومش هتطبع.</p>
+    <div class="camwrap" id="camwrap">
+      <video id="video" playsinline muted></video>
+      <div class="frame"></div>
+    </div>
+    <div class="row">
+      <button class="btn2" id="startCam" type="button">افتح الكاميرا وامسح</button>
+      <button class="btn2 ghost" id="stopCam" type="button" style="display:none">اقفل الكاميرا</button>
+    </div>
+    <div class="msg" id="camMsg"></div>
+    <hr style="border:0;border-top:1px solid #eee;margin:14px 0">
+    <div class="row">
+      <input id="orderInput" type="text" inputmode="numeric" placeholder="رقم الطلب (مثال: 41)" aria-label="رقم الطلب">
+      <button class="btn2" id="findBtn" type="button">هات الطلب</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="card" id="receiptCard">
+    <div id="usedBox"></div>
+    <div class="row noprint" style="margin-bottom:12px">
+      <button class="btn2" id="printBtn" type="button">اطبع الإيصال</button>
+      <button class="btn2 ghost" id="undoBtn" type="button">تراجع عن الاستلام</button>
+      <button class="btn2 ghost" id="againBtn" type="button">طلب تاني</button>
+    </div>
+    <div class="msg ok on noprint" id="okMsg"></div>
+    <div class="receipt" id="receipt"></div>
+  </section>
+</main>
+
+<script src="qr.js"></script>
+<script src="staff-gate.js"></script>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'khat3am_orders_v2';
+  var $ = function(id){ return document.getElementById(id); };
+  var current = null, stream = null, scanning = false, canReprint = false;
+
+  function readAll(){
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function writeAll(a){
+    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){}
+    try { var bc = new BroadcastChannel('khat3am_pay'); bc.postMessage('sync'); bc.close(); } catch(e){}
+  }
+  function money(n){ return (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function fmt(ts){
+    try {
+      var d = new Date(ts), p = function(n){ return ('0'+n).slice(-2); };
+      return p(d.getDate()) + '/' + p(d.getMonth()+1) + '/' + d.getFullYear() + ' — ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch(e){ return ''; }
+  }
+  function findOrder(no){
+    var all = readAll();
+    for (var i = 0; i < all.length; i++) if (all[i].no === no) return all[i];
+    return null;
+  }
+  function methodLabel(o){
+    if (o.method === 'cash' || o.paid === false) return 'كاش — اتدفع عند الاستلام';
+    if (o.method === 'card') return 'مدفوع أونلاين — كارت (تجريبي)';
+    return 'مدفوع أونلاين — محفظة (تجريبي)';
+  }
+  function show(id, text, cls){
+    var el = $(id);
+    el.textContent = text;
+    el.className = 'msg on ' + (cls || '');
+  }
+  function clearMsgs(){
+    ['msg','camMsg'].forEach(function(id){ $(id).className = 'msg'; $(id).textContent = ''; });
+  }
+
+  function receiptHtml(o, duplicate){
+    var rows = (o.items || []).map(function(i){
+      return '<tr><td>' + esc(i.name) + ' × ' + i.qty + '</td><td>' + money(i.qty * i.price) + '</td></tr>';
+    }).join('');
+    var cash = (o.method === 'cash' || o.paid === false);
+    return '' +
+      '<div class="r-brand">ختعم</div>' +
+      '<div class="r-sub">فول و طعمية · فرع شارع سعيد · طنطا</div>' +
+      '<div class="r-demo">إيصال تجريبي — مفيش دفع حقيقي</div>' +
+      '<div class="r-row"><span>رقم الطلب</span><b>#' + o.no + '</b></div>' +
+      '<div class="r-row"><span>الطاولة</span><b>' + esc(o.table || '-') + '</b></div>' +
+      '<div class="r-row"><span>كود العميل</span><b>' + esc(o.buyer || '—') + '</b></div>' +
+      '<div class="r-row"><span>وقت الطلب</span><b>' + fmt(o.paidAt || o.ts) + '</b></div>' +
+      '<hr class="r-line">' +
+      (rows ? '<table class="r-items">' + rows + '</table>' : '<div style="text-align:center;font-size:11.5px;color:#5a5449">تفاصيل الأصناف على جهاز الطلب</div>') +
+      '<hr class="r-line">' +
+      '<div class="r-total"><span>الإجمالي</span><span>' + money(o.total || 0) + ' ج.م</span></div>' +
+      '<div class="r-paid' + (cash ? ' cash' : '') + '">' + methodLabel(o) + '</div>' +
+      '<div class="r-foot">شكراً لطلبك من ختعم<br>إيصال من تطبيق العرض التجريبي</div>' +
+      '<div class="stamp">اتسجل في أرشيف المشتري · ' + esc(o.buyer || '') + '</div>' +
+      (duplicate ? '<div class="dup">نسخة مكررة</div>' : '');
+  }
+
+  function renderReceipt(o, duplicate){
+    $('receipt').innerHTML = receiptHtml(o, duplicate);
+    $('receiptCard').classList.add('on');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function usedBox(o){
+    return '<div class="used">' +
+      '<h3>الكود ده اتستخدم قبل كده</h3>' +
+      '<p>الطلب #' + o.no + ' اتطبع واتسلّم <span class="when">' + fmt(o.printedAt || o.collectedAt) + '</span>. ' +
+      'الكود شغال مرة واحدة بس — عشان كده مش هيتطبع تاني تلقائياً.</p>' +
+      '<div class="row"><button class="btn2 ghost" id="dupBtn" type="button">اطبع نسخة مكررة (بعلامة)</button></div>' +
+    '</div>';
+  }
+
+  /* ===== العملية الأساسية ===== */
+  function process(no, opts){
+    opts = opts || {};
+    var o = findOrder(no);
+    $('orderInput').value = String(no);
+    if (!o){
+      show('msg', 'مفيش طلب بالرقم ده على الجهاز. الطلبات محفوظة على المتصفح اللي اتعمل عليه الطلب — في النسخة الحقيقية بتبقى على السيرفر.', 'err');
+      return;
+    }
+    // 1) توكن الكود لازم يطابق
+    if (opts.token && o.token && opts.token !== o.token){
+      show('msg', 'الكود مش متطابق مع الطلب #' + o.no + '. ممكن يكون الكود قديم أو متعدّل.', 'err');
+      return;
+    }
+    current = o;
+    stopCam();
+    $('usedBox').innerHTML = '';
+    $('stubMsg');
+
+    // 2) الكود شغال مرة واحدة
+    if (o.printedAt){
+      renderReceipt(o, true);
+      $('usedBox').innerHTML = usedBox(o);
+      $('okMsg').className = 'msg on noprint warn';
+      $('okMsg').textContent = 'مرفوض: الكود مستخدم — الإيصال ده نسخة مكررة ومعلمة، مش هيتطبع تلقائياً.';
+      $('printBtn').style.display = 'none';
+      canReprint = true;
+      var dup = $('dupBtn');
+      if (dup) dup.onclick = function(){ window.print(); };
+      return;
+    }
+
+    // 3) أول استخدام: يقفل الكود + يسجل الاستلام (وللكاش: تسجيل التحصيل)
+    var all = readAll();
+    for (var i = 0; i < all.length; i++){
+      if (all[i].no === o.no){
+        all[i].printedAt = Date.now();
+        all[i].collectedAt = Date.now();
+        all[i].status = 'done';
+        if (all[i].method === 'cash' || all[i].paid === false){
+          all[i].paid = true;
+          all[i].paidCashAt = Date.now();
+        }
+        current = all[i];
+        break;
+      }
+    }
+    writeAll(all);
+
+    renderReceipt(current, false);
+    canReprint = false;
+    $('printBtn').style.display = '';
+    $('okMsg').className = 'msg on noprint ok';
+    $('okMsg').textContent = 'الطلب #' + current.no + ' اتطبع واتسجل في أرشيف العميل ' + (current.buyer || '') +
+      (current.paidCashAt ? ' · اتحصّل كاش ' + money(current.total) + ' ج.م' : '') + '.';
+    if (opts.print !== false) setTimeout(function(){ window.print(); }, 500);
+  }
+
+  function undo(){
+    if (!current) return;
+    var all = readAll();
+    for (var i = 0; i < all.length; i++){
+      if (all[i].no === current.no){
+        delete all[i].printedAt;
+        delete all[i].collectedAt;
+        all[i].status = 'ready';
+        if (all[i].method === 'cash'){ all[i].paid = false; delete all[i].paidCashAt; }
+        break;
+      }
+    }
+    writeAll(all);
+    current = null;
+    $('receiptCard').classList.remove('on');
+    $('usedBox').innerHTML = '';
+    show('msg', 'رجّعت الطلب لحالة «جاهز» والكود بقى صالح تاني.', 'warn');
+  }
+
+  /* ===== الكاميرا ===== */
+  function stopCam(){
+    scanning = false;
+    if (stream){ stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); stream = null; }
+    $('camwrap').classList.remove('on');
+    $('stopCam').style.display = 'none';
+    $('startCam').style.display = '';
+  }
+
+  async function startCam(){
+    if (!window.KGATE.unlocked()){ window.KGATE.require(); return; }
+    if (!('BarcodeDetector' in window)){
+      show('camMsg', 'المتصفح ده مش بيدعم المسح من الكاميرا. استخدم كاميرا الموبايل العادية على الكود (هتفتح الصفحة دي لوحدها)، أو اكتب رقم الطلب تحت.', 'warn');
+      return;
+    }
+    try {
+      var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      var v = $('video');
+      v.srcObject = stream;
+      await v.play();
+      $('camwrap').classList.add('on');
+      $('startCam').style.display = 'none';
+      $('stopCam').style.display = '';
+      show('camMsg', 'وجّه الكاميرا على الكود…', 'ok');
+      scanning = true;
+      var loop = async function(){
+        if (!scanning) return;
+        try {
+          var codes = await detector.detect(v);
+          if (codes && codes.length){
+            var raw = codes[0].rawValue || '';
+            var m = raw.match(/[?&]o=(\d+)/);
+            var tk = raw.match(/[?&]k=([A-Z0-9]+)/i);
+            var no = m ? parseInt(m[1], 10) : (/^\d{1,6}$/.test(raw.trim()) ? parseInt(raw.trim(), 10) : 0);
+            if (no){ scanning = false; clearMsgs(); process(no, {print: true, token: tk ? tk[1] : ''}); return; }
+          }
+        } catch(e){}
+        setTimeout(loop, 350);
+      };
+      loop();
+    } catch(e){
+      show('camMsg', 'مش قادر أفتح الكاميرا (' + (e && e.name ? e.name : 'خطأ') + '). اسمح للمتصفح بالكاميرا، أو اكتب رقم الطلب.', 'err');
+    }
+  }
+
+  /* ===== أحداث ===== */
+  $('startCam').onclick = startCam;
+  $('stopCam').onclick = stopCam;
+  $('findBtn').onclick = function(){
+    if (!window.KGATE.unlocked()){ window.KGATE.require(); return; }
+    var no = parseInt(($('orderInput').value || '').replace(/\D/g, ''), 10);
+    if (!no){ show('msg', 'اكتب رقم الطلب الأول.', 'err'); return; }
+    clearMsgs();
+    process(no, {print: true});
+  };
+  $('orderInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('findBtn').click(); });
+  $('printBtn').onclick = function(){ if (canReprint || current) window.print(); };
+  $('undoBtn').onclick = undo;
+  $('againBtn').onclick = function(){
+    $('receiptCard').classList.remove('on');
+    $('usedBox').innerHTML = '';
+    $('orderInput').value = '';
+    clearMsgs();
+    $('orderInput').focus();
+  };
+
+  /* ===== من الرابط (كاميرا الموبايل أو شاشة الطاقم) ===== */
+  var q = new URLSearchParams(location.search);
+  var no = parseInt(q.get('o') || '', 10);
+  if (no){
+    var token = q.get('k') || '';
+    var doPrint = q.get('print') !== '0';
+    window.KGATE.require(function(){ process(no, {print: doPrint, token: token}); });
+  }
+})();
+</script>
+</body>
+</html>
